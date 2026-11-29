@@ -28,18 +28,25 @@ namespace DriftPaint.Paint
         /// <summary>Comprueba que el auto avance sobre la mitad alta de la rampa vinculada.</summary>
         public bool OnLaunchRamp(Vector3 p, Vector3 motion)
         {
-            if(_ramps == null || Vector3.zero == motion) return false;
+            if(_ramps == null || motion.sqrMagnitude < 0.0001f) return false;
 
             foreach (Transform ramp in _ramps) 
             {
-                if (ramp == null || Vector3.Dot(motion, ramp.forward) <= 0) return false;
-            Vector3 v = ramp.InverseTransformPoint(p);
-            float surfaceDistance = (v.y - .5f) * ramp.lossyScale.y;
+                if (ramp == null) continue;
+
+                Vector3 v = ramp.InverseTransformPoint(p);
+
+                Vector3 m = ramp.InverseTransformDirection(motion);
+
+                if(Mathf.Abs(m.z) <= 0.01f) continue;
+
+                float surfaceDistance = (v.y - .5f) * ramp.lossyScale.y;
+
                 if (Mathf.Abs(v.x) <= .55f &&
-               v.z >= .05f &&
-               v.z <= .55f &&
-               surfaceDistance >= -.35f &&
-               surfaceDistance <= 1.6f)
+                    Mathf.Abs(v.z) >= .05f &&
+                    Mathf.Abs(v.z) <= .55f &&
+                    surfaceDistance >= -.35f &&
+                    surfaceDistance <= 1.6f)
                 {
                     return true;
                 }
@@ -50,8 +57,13 @@ namespace DriftPaint.Paint
         /// <summary>Interseca el segmento de movimiento con la abertura en el sentido del salto.</summary>
         public bool Crosses(Vector3 from, Vector3 to, float aperture)
         {
+            if (aperture <= 0) return false;
+
             Vector3 a = transform.InverseTransformPoint(from), b = transform.InverseTransformPoint(to);
-            if (a.z >= 0 || b.z < 0 || aperture <= 0) return false;
+
+            if ((a.z < 0) == (b.z < 0)) return false;
+
+            float t = a.z / (a.z + b.z);
             Vector3 hit = Vector3.Lerp(a, b, -a.z / (b.z - a.z));
             return hit.x * hit.x + hit.y * hit.y < aperture * aperture;
         }

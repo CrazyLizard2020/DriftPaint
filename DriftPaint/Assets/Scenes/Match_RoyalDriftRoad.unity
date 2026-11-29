@@ -618,7 +618,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.9925462, z: 0.12186928, w: 0}
   m_LocalPosition: {x: -0.3, y: 1.2814037, z: 13.88}
-  m_LocalScale: {x: 8, y: 0.60000014, z: 13}
+  m_LocalScale: {x: 8, y: 0.6, z: 13}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1604145594}
@@ -23930,8 +23930,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRing
   _id: 2
   _ramps:
-  - {fileID: 14869492}
   - {fileID: 1795765251}
+  - {fileID: 14869492}
   _rotor: {fileID: 1918306938}
   _rim: {fileID: 1918306936}
   _lamps:
@@ -23948,7 +23948,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1005674685}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: -0.6, y: 5.2449846, z: 0.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -23956,7 +23956,7 @@ Transform:
   - {fileID: 1918306938}
   - {fileID: 617695769}
   m_Father: {fileID: 883532440}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &1010228627
 GameObject:
   m_ObjectHideFlags: 0
@@ -26409,6 +26409,8 @@ MonoBehaviour:
   - {fileID: 887665358}
   - {fileID: 93127717}
   - {fileID: 1174417029}
+  - {fileID: 463325785}
+  - {fileID: 775404030}
   _dropBehind: 2.6
   _dropHeight: 0.45
   _dropRequestInterval: 0.35
