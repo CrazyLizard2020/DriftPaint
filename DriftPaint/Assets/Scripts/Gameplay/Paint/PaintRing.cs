@@ -8,7 +8,8 @@ namespace DriftPaint.Paint
     public sealed class PaintRing : MonoBehaviour
     {
         [SerializeField] int _id;
-        [SerializeField] Transform _ramp, _rotor;
+        [SerializeField] Transform[] _ramps;
+        [SerializeField] Transform _rotor;
         [SerializeField] Renderer _rim;
         [SerializeField] Renderer[] _lamps;
         [SerializeField] ParticleSystem _spray;
@@ -27,11 +28,23 @@ namespace DriftPaint.Paint
         /// <summary>Comprueba que el auto avance sobre la mitad alta de la rampa vinculada.</summary>
         public bool OnLaunchRamp(Vector3 p, Vector3 motion)
         {
-            if (_ramp == null || Vector3.Dot(motion, _ramp.forward) <= 0) return false;
-            Vector3 v = _ramp.InverseTransformPoint(p);
-            float surfaceDistance = (v.y - .5f) * _ramp.lossyScale.y;
-            return Mathf.Abs(v.x) <= .55f && v.z >= .05f && v.z <= .55f &&
-                surfaceDistance >= -.35f && surfaceDistance <= 1.6f;
+            if(_ramps == null || Vector3.zero == motion) return false;
+
+            foreach (Transform ramp in _ramps) 
+            {
+                if (ramp == null || Vector3.Dot(motion, ramp.forward) <= 0) return false;
+            Vector3 v = ramp.InverseTransformPoint(p);
+            float surfaceDistance = (v.y - .5f) * ramp.lossyScale.y;
+                if (Mathf.Abs(v.x) <= .55f &&
+               v.z >= .05f &&
+               v.z <= .55f &&
+               surfaceDistance >= -.35f &&
+               surfaceDistance <= 1.6f)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>Interseca el segmento de movimiento con la abertura en el sentido del salto.</summary>

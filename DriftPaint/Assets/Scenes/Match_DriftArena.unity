@@ -20,9 +20,9 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.66313726, g: 0.5327451, b: 0.80470586, a: 0.95}
-  m_AmbientEquatorColor: {r: 0.63058823, g: 0.46117648, b: 0.48627454, a: 0.8}
-  m_AmbientGroundColor: {r: 0.3254902, g: 0.3137255, b: 0.39215687, a: 1}
+  m_AmbientSkyColor: {r: 0.76, g: 0.66, b: 0.91, a: 1}
+  m_AmbientEquatorColor: {r: 0.63, g: 0.48, b: 0.65, a: 1}
+  m_AmbientGroundColor: {r: 0.29, g: 0.25, b: 0.39, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -23195,7 +23195,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRing
   _id: 1
-  _ramp: {fileID: 425019771}
+  _ramps:
+  - {fileID: 425019771}
   _rotor: {fileID: 57936708}
   _rim: {fileID: 57936706}
   _lamps:
@@ -32035,7 +32036,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRing
   _id: 0
-  _ramp: {fileID: 1762711519}
+  _ramps:
+  - {fileID: 1762711519}
   _rotor: {fileID: 551458566}
   _rim: {fileID: 551458567}
   _lamps:
@@ -43724,8 +43726,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 0.8, b: 0.56, a: 1}
-  m_Intensity: 1.25
+  m_Color: {r: 1, g: 0.86, b: 0.65, a: 1}
+  m_Intensity: 1.6
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
