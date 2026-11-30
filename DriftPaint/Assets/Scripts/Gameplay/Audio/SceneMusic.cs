@@ -6,7 +6,7 @@ namespace DriftPaint.Audio
 {
     /// <summary>
     /// Pide la música de la escena al arrancar. En el menú usa un contexto fijo; en la partida usa el
-    /// mapa de la sala, así cada mapa suena con la pista que le asigna la biblioteca.
+    /// mapa de la sala, así cada partida suena con un tema sorteado de la lista del mapa en la biblioteca.
     /// Sus métodos públicos se pueden llamar desde eventos de la escena para cambiar la música.
     /// </summary>
     public class SceneMusic : MonoBehaviour
