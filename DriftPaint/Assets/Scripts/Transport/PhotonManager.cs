@@ -4,9 +4,7 @@ using DriftPaint.Networking;
 using DriftPaint.Profile;
 using ExitGames.Client.Photon;
 using Photon.Pun;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using Photon.Pun.UtilityScripts;
-#endif
 using Photon.Realtime;
 using UnityEngine;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
@@ -34,9 +32,9 @@ namespace DriftPaint.Transport
         // Diferencia entre el reloj del servidor y el local, para que el reloj siga sin saltos durante un corte.
         double _serverClockOffset;
         bool _hasServerClockOffset;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
         PhotonLagSimulationGui _lagGui;
-#endif
+        CursorLockMode _cursorBeforeLag;
+        bool _cursorVisibleBeforeLag;
 
         void Awake()
         {
@@ -49,20 +47,39 @@ namespace DriftPaint.Transport
                 instance => ObjectDestroyed?.Invoke(instance));
             PhotonNetwork.PrefabPool = _pool;
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            // Simulador de lag, latencia y pérdida de paquetes para las pruebas. Se abre con F10.
+            // Simulador de lag, latencia y pérdida de paquetes de Photon. Se abre con F10 en cualquier build,
+            // también en el de entrega, para poder mostrarlo en la presentación.
             _lagGui = gameObject.AddComponent<PhotonLagSimulationGui>();
             _lagGui.Visible = false;
-#endif
+            _lagGui.WindowRect = new Rect(16f, 120f, 260f, 100f);
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
         void Update()
         {
             UnityEngine.InputSystem.Keyboard keyboard = UnityEngine.InputSystem.Keyboard.current;
-            if (_lagGui != null && keyboard != null && keyboard.f10Key.wasPressedThisFrame) _lagGui.Visible = !_lagGui.Visible;
+            if (_lagGui != null && keyboard != null && keyboard.f10Key.wasPressedThisFrame) ToggleLagSimulator();
         }
-#endif
+
+        /// <summary>
+        /// Abre o cierra la ventana del simulador. Mientras está abierta libera el cursor para mover los
+        /// controles, y al cerrarla lo deja como estaba (bloqueado en partida, libre en los menús).
+        /// </summary>
+        void ToggleLagSimulator()
+        {
+            _lagGui.Visible = !_lagGui.Visible;
+            if (_lagGui.Visible)
+            {
+                _cursorBeforeLag = Cursor.lockState;
+                _cursorVisibleBeforeLag = Cursor.visible;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+            else
+            {
+                Cursor.lockState = _cursorBeforeLag;
+                Cursor.visible = _cursorVisibleBeforeLag;
+            }
+        }
 
         #region Estado
 

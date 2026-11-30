@@ -308,6 +308,11 @@ namespace DriftPaint.Net
         /// <summary>Hay una reserva vigente que se puede solicitar desde el menú principal.</summary>
         bool CanRejoinLastMatch { get; }
         bool HasLobbySeat(string roomId);
+        /// <summary>
+        /// Hay una reserva vigente de una partida en curso en esa sala. Desde la lista de salas, unirse a
+        /// ella pide el mismo actor, igual que <see cref="RejoinLastMatch"/> desde el menú principal.
+        /// </summary>
+        bool HasMatchSeat(string roomId);
         /// <summary>La escena de partida debe recuperar los objetos del actor que volvió desde el menú.</summary>
         bool ReturningFromMenu { get; }
         /// <summary>Pose anterior del auto cuando se recupera desde otra escena.</summary>

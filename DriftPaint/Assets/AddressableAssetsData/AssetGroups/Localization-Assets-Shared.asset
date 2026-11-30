@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: 032cc399c5e343549aceb21f09633d9b
   m_SerializeEntries:
+  - m_GUID: 5544526b9b19f0b4f9191da37a4ea9b8
+    m_Address: Assets/Localization/DriftPaintAudio Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cf96c4dc7480cd84b9a53cb6fda7f356
     m_Address: Assets/Localization/DriftPaint Shared Data.asset
     m_ReadOnly: 1

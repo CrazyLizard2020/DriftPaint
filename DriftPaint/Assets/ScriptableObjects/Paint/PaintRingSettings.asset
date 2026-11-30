@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRingSettings
   diameter: 8
   edgeClearance: 0.65
-  launchWindow: 2
+  recrossDelay: 1
   rise: 5
   hold: 5
   fall: 5

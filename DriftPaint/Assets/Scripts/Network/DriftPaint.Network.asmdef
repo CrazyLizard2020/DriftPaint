@@ -2,7 +2,8 @@
     "name": "DriftPaint.Network",
     "rootNamespace": "DriftPaint.Networking",
     "references": [
-        "DriftPaint.Gameplay"
+        "DriftPaint.Gameplay",
+        "DriftPaint.Save"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

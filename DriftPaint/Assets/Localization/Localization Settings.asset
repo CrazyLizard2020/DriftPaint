@@ -34,9 +34,8 @@ MonoBehaviour:
     - rid: -2
       type: {class: , ns: , asm: }
     - rid: 1438670832555262192
-      type: {class: PlayerPrefLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
-      data:
-        m_PlayerPreferenceKey: DriftPaint.Language
+      type: {class: SavedLocaleSelector, ns: DriftPaint, asm: DriftPaint.Gameplay}
+      data: {}
     - rid: 1438670832555262193
       type: {class: SystemLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
       data: {}

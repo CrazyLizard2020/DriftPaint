@@ -1,4 +1,5 @@
 using System;
+using DriftPaint.Save;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
@@ -10,7 +11,6 @@ namespace DriftPaint
     public static class GameLanguage
     {
         public const string Table = "DriftPaint";
-        const string Preference = "DriftPaint.Language";
         static Locale _locale;
         static StringTable _table;
 
@@ -45,8 +45,8 @@ namespace DriftPaint
             var locale = LocalizationSettings.AvailableLocales.GetLocale(code);
             if (locale == null) return;
             LocalizationSettings.SelectedLocale = locale;
-            PlayerPrefs.SetString(Preference, code);
-            PlayerPrefs.Save();
+            SaveSystem.Data.Language = code;
+            SaveSystem.Save();
             Changed?.Invoke();
         }
 
@@ -55,8 +55,22 @@ namespace DriftPaint
         {
             var system = new SystemLocaleSelector().GetStartupLocale(LocalizationSettings.AvailableLocales);
             Select(system?.Identifier.Code ?? "es");
-            PlayerPrefs.DeleteKey(Preference);
-            PlayerPrefs.Save();
+            SaveSystem.Data.Language = "";
+            SaveSystem.Save();
+        }
+    }
+
+    /// <summary>
+    /// Primer selector de idioma al iniciar (Localization Settings): usa el idioma guardado. Si no hay
+    /// ninguno, Localization sigue con el del sistema.
+    /// </summary>
+    [Serializable]
+    public sealed class SavedLocaleSelector : IStartupLocaleSelector
+    {
+        public Locale GetStartupLocale(ILocalesProvider availableLocales)
+        {
+            string code = SaveSystem.Data.Language;
+            return string.IsNullOrEmpty(code) ? null : availableLocales.GetLocale(code);
         }
     }
 }

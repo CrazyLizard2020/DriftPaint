@@ -1,4 +1,5 @@
 using System;
+using DriftPaint.Save;
 using UnityEngine;
 
 namespace DriftPaint.Audio
@@ -11,30 +12,16 @@ namespace DriftPaint.Audio
     }
 
     /// <summary>
-    /// Volúmenes que elige el jugador, de 0 a 1, guardados en esta máquina. El general se aplica al
+    /// Volúmenes que elige el jugador, de 0 a 1, guardados en <see cref="SaveSystem"/>. El general se aplica al
     /// AudioListener; la música y los efectos los aplica cada fuente de sonido multiplicando por su ganancia.
     /// </summary>
     public static class VolumeSettings
     {
-        const string KeyPrefix = "DriftPaint.Volume.";
-        static readonly float[] Defaults = { 1f, 0.7f, 0.8f };
-
-        static float[] _values;
-
         /// <summary>Se dispara cuando cambia cualquier volumen.</summary>
         public static event Action Changed;
 
-        static float[] Values
-        {
-            get
-            {
-                if (_values == null) Load();
-                return _values;
-            }
-        }
-
         /// <summary>Valor del control deslizante, de 0 a 1.</summary>
-        public static float Get(VolumeChannel channel) => Values[(int)channel];
+        public static float Get(VolumeChannel channel) => Mathf.Clamp01(Read(SaveSystem.Data, channel));
 
         /// <summary>
         /// Ganancia a aplicar al sonido. El oído percibe el volumen en escala logarítmica: elevar al
@@ -51,46 +38,47 @@ namespace DriftPaint.Audio
 
         public static void Set(VolumeChannel channel, float value)
         {
-            int index = (int)channel;
             value = Mathf.Clamp01(value);
-            if (Mathf.Approximately(Values[index], value)) return;
+            if (Mathf.Approximately(Get(channel), value)) return;
 
-            _values[index] = value;
-            PlayerPrefs.SetFloat(KeyPrefix + channel, value);
+            Write(SaveSystem.Data, channel, value);
             Apply();
             Changed?.Invoke();
         }
 
         /// <summary>Escribe los valores en disco. Se llama al cerrar las opciones, no en cada movimiento del control.</summary>
-        public static void Save() => PlayerPrefs.Save();
+        public static void Save() => SaveSystem.Save();
 
         /// <summary>Recupera las ganancias originales y actualiza las fuentes que ya están sonando.</summary>
         public static void RestoreDefaults()
         {
-            for (int i = 0; i < Defaults.Length; i++)
-                PlayerPrefs.DeleteKey(KeyPrefix + (VolumeChannel)i);
-            Load();
+            var defaults = new SaveData();
+            foreach (VolumeChannel channel in Enum.GetValues(typeof(VolumeChannel)))
+                Write(SaveSystem.Data, channel, Read(defaults, channel));
             Apply();
             Changed?.Invoke();
             Save();
         }
 
-        static void Load()
+        static float Read(SaveData data, VolumeChannel channel) => channel switch
         {
-            _values = new float[Defaults.Length];
-            for (int i = 0; i < Defaults.Length; i++)
-                _values[i] = Mathf.Clamp01(PlayerPrefs.GetFloat(KeyPrefix + (VolumeChannel)i, Defaults[i]));
+            VolumeChannel.Master => data.MasterVolume,
+            VolumeChannel.Music => data.MusicVolume,
+            _ => data.EffectsVolume
+        };
+
+        static void Write(SaveData data, VolumeChannel channel, float value)
+        {
+            if (channel == VolumeChannel.Master) data.MasterVolume = value;
+            else if (channel == VolumeChannel.Music) data.MusicVolume = value;
+            else data.EffectsVolume = value;
         }
 
         static void Apply() => AudioListener.volume = Gain(VolumeChannel.Master);
 
         // Con la recarga de dominio apagada, los valores estáticos sobreviven entre ejecuciones del editor.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics()
-        {
-            _values = null;
-            Changed = null;
-        }
+        static void ResetStatics() => Changed = null;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void ApplyOnStart() => Apply();

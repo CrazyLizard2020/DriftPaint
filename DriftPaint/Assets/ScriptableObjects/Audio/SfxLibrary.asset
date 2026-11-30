@@ -59,6 +59,26 @@ MonoBehaviour:
     _volume: 0.7
     _volumeVariation: 0
     _pitchVariation: 0
+  _readyVoice:
+    _clip:
+      m_TableReference:
+        m_TableCollectionName: GUID:5544526b9b19f0b4f9191da37a4ea9b8
+      m_TableEntryReference:
+        m_KeyId: 6359175168
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+    _volume: 1.2
+  _goVoice:
+    _clip:
+      m_TableReference:
+        m_TableCollectionName: GUID:5544526b9b19f0b4f9191da37a4ea9b8
+      m_TableEntryReference:
+        m_KeyId: 3058257920
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+    _volume: 1.2
   _ringCounter:
     _clips:
     - {fileID: 8300000, guid: 0da6e4696292a9245a29d968d0e71b23, type: 3}

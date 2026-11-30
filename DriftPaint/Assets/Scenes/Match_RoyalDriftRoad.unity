@@ -8446,8 +8446,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRing
   _id: 1
-  _ramps:
-  - {fileID: 857855390}
   _rotor: {fileID: 2126173436}
   _rim: {fileID: 2126173434}
   _lamps:
@@ -23929,9 +23927,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRing
   _id: 2
-  _ramps:
-  - {fileID: 1795765251}
-  - {fileID: 14869492}
   _rotor: {fileID: 1918306938}
   _rim: {fileID: 1918306936}
   _lamps:
@@ -60007,8 +60002,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRing
   _id: 0
-  _ramps:
-  - {fileID: 1219437407}
   _rotor: {fileID: 707859647}
   _rim: {fileID: 707859648}
   _lamps:

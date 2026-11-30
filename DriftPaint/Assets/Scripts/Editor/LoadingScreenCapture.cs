@@ -135,7 +135,11 @@ namespace DriftPaint.EditorTools
                 Look(camera, frame.position + side * 25f - jump * 6f + Vector3.up * 6.5f,
                     frame.position + jump * 0.5f - Vector3.up * 1.8f, 40f);
                 Vector2 center = new Vector2(frame.position.x, frame.position.z);
-                Transform ramp = new SerializedObject(ring).FindProperty("_ramp").objectReferenceValue as Transform;
+                // El aro no depende de la rampa, pero el tip enseña a saltar desde la más cercana.
+                Transform ramp = UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+                    .Where(t => t.name.StartsWith("Ramp_"))
+                    .OrderBy(t => (t.position - frame.position).sqrMagnitude)
+                    .FirstOrDefault();
                 Shoot(StepRings, 1280, 720, RingSplash(teamA, teamB, center), s =>
                 {
                     s.GroundRing(new Vector3(frame.position.x, 0.05f, frame.position.z), 11f, colorA);

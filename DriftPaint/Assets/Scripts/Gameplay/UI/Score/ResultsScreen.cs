@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using DriftPaint.Match;
 using DriftPaint.Net;
+using DriftPaint.Save;
 using DriftPaint.Scoring;
 using DriftPaint.Teams;
 using TMPro;
@@ -84,6 +85,7 @@ namespace DriftPaint.UI.Score
             Cursor.visible = true;
 
             RefreshResult();
+            RecordStats();
             if (_root != null) _root.SetActive(true);
             if (_rematchButton != null) _rematchButton.Select();
         }
@@ -109,6 +111,17 @@ namespace DriftPaint.UI.Score
             if (_table != null) _table.Show(_entries, ScoreRules.FindMvp(_entries, winner));
 
             _lastTimeout = -1;
+        }
+
+        /// <summary>Suma la partida online a las estadísticas guardadas, con el mismo resultado que muestra la pantalla.</summary>
+        void RecordStats()
+        {
+            if (!_match.IsOnline) return;
+            byte team = _score.LocalTeam;
+            ScoreRules.Percentages(_score.CellsA, _score.CellsB, out int percentA, out int percentB);
+            bool victory = _match.Winner != TeamId.None && _match.Winner == team;
+            if (SaveSystem.Data.Stats.RecordMatch(NetworkServices.Mediator?.MatchId, victory, team == TeamId.A ? percentA : percentB))
+                SaveSystem.Save();
         }
 
         void Update()

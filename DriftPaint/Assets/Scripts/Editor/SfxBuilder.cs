@@ -6,7 +6,9 @@ using DriftPaint.Cars;
 using DriftPaint.Combat;
 using DriftPaint.Match;
 using UnityEditor;
+using UnityEditor.Localization;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using Synth = DriftPaint.EditorTools.AudioSynthesis;
 
@@ -38,6 +40,18 @@ namespace DriftPaint.EditorTools
         /// <summary>Disparos grabados a mano. Si la carpeta tiene clips, reemplazan a los generados.</summary>
         public const string RecordedShotsFolder = Folder + "/paint_shots";
 
+        /// <summary>
+        /// Voces grabadas de la largada, una por idioma. Cada clip es una entrada de <see cref="VoiceTable"/>:
+        /// el nombre es entrada_idioma, así ready_ja.wav es la entrada ready en japonés.
+        /// </summary>
+        public const string StartVoicesFolder = Folder + "/RaceStart";
+        /// <summary>Asset Table de Localization con los audios por idioma.</summary>
+        public const string VoiceTable = "DriftPaintAudio";
+        const string LocalizationFolder = "Assets/Localization";
+        const string ReadyVoiceKey = "ready";
+        const string GoVoiceKey = "go";
+        const float StartVoiceVolume = 1f;
+
         static string Wav(string name) => $"{Folder}/{name}.wav";
 
         static readonly string[] Shots = { "Shot_0", "Shot_1" };
@@ -59,6 +73,7 @@ namespace DriftPaint.EditorTools
             var library = AssetDatabase.LoadAssetAtPath<SfxLibrarySO>(ScriptableObjectPaths.SfxLibrary);
             if (library == null || !library.Shot.HasClips || !library.RingCounter.HasClips ||
                 !library.RingWin.HasClips || library.GeneratorVersion < Version) return true;
+            if (VoicesOutdated(library)) return true;
             foreach (CarPrefabBuilder.CarModelSpec spec in CarPrefabBuilder.Models)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{CarPrefabBuilder.PrefabFolder}/Car_{spec.Name}.prefab");
@@ -139,6 +154,12 @@ namespace DriftPaint.EditorTools
                 library.FillRingClips(Load("ring/ring_counter_acquired"), Load("ring/ring_win"));
                 EditorUtility.SetDirty(library);
             }
+            if (VoicesOutdated(library))
+            {
+                AssetTableCollection voices = EnsureVoiceTable();
+                library.FillStartVoices(Voice(voices, ReadyVoiceKey), Voice(voices, GoVoiceKey));
+                EditorUtility.SetDirty(library);
+            }
             if (library.Shot.HasClips) return library;
 
             AudioClip[] recorded = RecordedShots();
@@ -176,6 +197,84 @@ namespace DriftPaint.EditorTools
                 .Select(AssetDatabase.LoadAssetAtPath<AudioClip>)
                 .Where(clip => clip != null)
                 .ToArray();
+        }
+
+        /// <summary>Un clip de <see cref="StartVoicesFolder"/> con la entrada y el idioma que salen de su nombre.</summary>
+        struct VoiceFile
+        {
+            public string Key;
+            public string Language;
+            public string Guid;
+            public AudioClip Clip;
+        }
+
+        /// <summary>Clips de la carpeta de voces con nombre entrada_idioma, de idiomas que existen en Localization.</summary>
+        static VoiceFile[] VoiceFiles()
+        {
+            if (!AssetDatabase.IsValidFolder(StartVoicesFolder)) return new VoiceFile[0];
+            return AssetDatabase.FindAssets("t:AudioClip", new[] { StartVoicesFolder })
+                .Select(guid =>
+                {
+                    string path = AssetDatabase.GUIDToAssetPath(guid);
+                    string name = Path.GetFileNameWithoutExtension(path);
+                    int cut = name.LastIndexOf('_');
+                    return new VoiceFile
+                    {
+                        Key = cut > 0 ? name.Substring(0, cut) : null,
+                        Language = cut > 0 ? name.Substring(cut + 1) : null,
+                        Guid = guid,
+                        Clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path),
+                    };
+                })
+                .Where(file => file.Key != null && file.Clip != null &&
+                               LocalizationEditorSettings.GetLocale(new LocaleIdentifier(file.Language)) != null)
+                .ToArray();
+        }
+
+        /// <summary>A la tabla le falta algún clip de la carpeta, o la biblioteca no tiene sus voces conectadas.</summary>
+        static bool VoicesOutdated(SfxLibrarySO library)
+        {
+            VoiceFile[] files = VoiceFiles();
+            if (files.Length == 0) return false;
+            if (!library.ReadyVoice.HasClips && files.Any(file => file.Key == ReadyVoiceKey)) return true;
+            if (!library.GoVoice.HasClips && files.Any(file => file.Key == GoVoiceKey)) return true;
+            AssetTableCollection collection = LocalizationEditorSettings.GetAssetTableCollection(VoiceTable);
+            return collection == null || files.Any(file => !InTable(collection, file));
+        }
+
+        static bool InTable(AssetTableCollection collection, VoiceFile file)
+        {
+            var table = collection.GetTable(new LocaleIdentifier(file.Language)) as UnityEngine.Localization.Tables.AssetTable;
+            return table != null && table.GetEntry(file.Key)?.Guid == file.Guid;
+        }
+
+        /// <summary>
+        /// Crea la Asset Table de voces si falta y le carga cada clip de la carpeta en su entrada e idioma. Al
+        /// agregarlos, Localization los suma a Addressables en el grupo de su idioma.
+        /// </summary>
+        static AssetTableCollection EnsureVoiceTable()
+        {
+            VoiceFile[] files = VoiceFiles();
+            if (files.Length == 0) return null;
+            AssetTableCollection collection = LocalizationEditorSettings.GetAssetTableCollection(VoiceTable) ??
+                                              LocalizationEditorSettings.CreateAssetTableCollection(VoiceTable, LocalizationFolder);
+            foreach (VoiceFile file in files)
+                if (!InTable(collection, file))
+                    collection.AddAssetToTable(new LocaleIdentifier(file.Language), file.Key, file.Clip);
+            return collection;
+        }
+
+        /// <summary>La voz que apunta a una entrada de la tabla, o una vacía si la entrada no existe.</summary>
+        static LocalizedSfxClip Voice(AssetTableCollection collection, string key)
+        {
+            var entry = collection != null ? collection.SharedData.GetEntry(key) : null;
+            if (entry == null) return new LocalizedSfxClip();
+            var clip = new LocalizedAudioClip
+            {
+                TableReference = collection.SharedData.TableCollectionNameGuid,
+                TableEntryReference = entry.Id,
+            };
+            return new LocalizedSfxClip(clip, StartVoiceVolume);
         }
 
         /// <summary>

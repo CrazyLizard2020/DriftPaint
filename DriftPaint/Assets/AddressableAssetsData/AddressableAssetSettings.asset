@@ -62,11 +62,19 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: f390e2773fe1c594081ddd0ec2b780c4, type: 2}
+  - {fileID: 11400000, guid: c122eff43a02b174fb76e73a8b2c9a3c, type: 2}
+  - {fileID: 11400000, guid: a82b77e0f0a2de848a0119684c67794f, type: 2}
+  - {fileID: 11400000, guid: da905904bf4c33f4cabc4f50ea0e0f36, type: 2}
+  - {fileID: 11400000, guid: 9095f958098ff234ca2a9c2e6f79a449, type: 2}
   - {fileID: 11400000, guid: aa785db5ba2c53a4d9e72dbf0b1123c6, type: 2}
   - {fileID: 11400000, guid: eb34cbd82d52e2f4baab13afc709d76e, type: 2}
   - {fileID: 11400000, guid: 8b714a9686426f146b83ebcb2f8fb15e, type: 2}
   - {fileID: 11400000, guid: bfc0485b0011bdb42a180ca9dc714d76, type: 2}
   - {fileID: 11400000, guid: 321e7a8f5a3d9ae4da9fbf7e8564ead8, type: 2}
+  - {fileID: 11400000, guid: 757f115ee18c5004db8ddeb4fde4415f, type: 2}
+  - {fileID: 11400000, guid: 9356af75c5f245c4e915c3e82e6a0c22, type: 2}
+  - {fileID: 11400000, guid: ed3ea0c330ca24a48aba2a495634c98a, type: 2}
+  - {fileID: 11400000, guid: 38b9f258379ec77468d8d0ef765d1dfa, type: 2}
   - {fileID: 11400000, guid: dbd023218c95ad44c980958f6ad761af, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1

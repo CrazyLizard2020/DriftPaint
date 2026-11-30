@@ -908,6 +908,10 @@ MonoBehaviour:
     m_Localized: "\xA1\xDAltimo minuto!"
     m_Metadata:
       m_Items: []
+  - m_Id: 851267930918937
+    m_Localized: RECONECTARSE
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

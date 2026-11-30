@@ -10,8 +10,6 @@ namespace DriftPaint.Tests
 {
     public class PaintRingTests
     {
-        const string ArenaPath = "Assets/Scenes/Match_DriftArena.unity";
-
         [TestCase(1, 1, 2, 2)]
         [TestCase(1, 2, 1, 2)]
         [TestCase(2, 2, 2, 2)]
@@ -26,34 +24,34 @@ namespace DriftPaint.Tests
             Assert.AreEqual(expectedB, config.Required(b,a));
         }
 
-        [Test]
-        public void LosDosArosSoloAceptanLaTrayectoriaAereaDesdeSuRampa()
+        [TestCase("Assets/Scenes/Match_DriftArena.unity", 2)]
+        [TestCase("Assets/Scenes/Match_RoyalDriftRoad.unity", 3)]
+        public void LosArosCuentanElCruceDelMedioDesdeLosDosLados(string path, int expected)
         {
-            var scene = SceneManager.GetSceneByPath(ArenaPath);
+            var scene = SceneManager.GetSceneByPath(path);
             bool opened = !scene.isLoaded;
-            if (opened) scene = EditorSceneManager.OpenScene(ArenaPath, OpenSceneMode.Additive);
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
             try
             {
                 var rings = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<PaintRing>(true)).ToArray();
-                Assert.AreEqual(2, rings.Length);
+                Assert.AreEqual(expected, rings.Length);
                 var config = AssetDatabase.LoadAssetAtPath<PaintRingSettings>("Assets/ScriptableObjects/Paint/PaintRingSettings.asset");
+                float aperture = config.diameter / 2 - config.edgeClearance;
                 foreach (var ring in rings)
                 {
-                    var ramp = (Transform)new SerializedObject(ring).FindProperty("_ramp").objectReferenceValue;
-                    Vector3 takeoff = ramp.TransformPoint(new Vector3(0,.5f,.45f)) + Vector3.up * .6f;
-                    Assert.IsTrue(ring.OnLaunchRamp(takeoff, ramp.forward));
-                    Assert.IsFalse(ring.OnLaunchRamp(takeoff, -ramp.forward));
-                    Assert.IsFalse(ring.OnLaunchRamp(takeoff - Vector3.up * 3, ramp.forward));
                     var ahead = ring.transform.forward;
                     var center = ring.transform.position;
-                    Assert.Greater(Vector3.Dot(center - takeoff, ahead), 0);
-                    float aperture = config.diameter / 2 - config.edgeClearance;
+                    // Por el medio cuenta en los dos sentidos, sin importar de dónde venga el auto.
                     Assert.IsTrue(ring.Crosses(center - ahead, center + ahead, aperture));
-                    Assert.IsFalse(ring.Crosses(center + ahead, center - ahead, aperture));
-                    var below = new Vector3(center.x,.7f,center.z);
+                    Assert.IsTrue(ring.Crosses(center + ahead, center - ahead, aperture));
+                    Assert.IsTrue(ring.Crosses(center - ahead + Vector3.up * .5f, center + ahead - Vector3.up * .5f, aperture),
+                        "Un cruce en diagonal, como tras un choque, también cuenta.");
+                    // Por debajo, por el borde o sin atravesar el plano no cuenta.
+                    var below = center - ring.transform.up * (config.diameter * .5f + 1f);
                     Assert.IsFalse(ring.Crosses(below - ahead, below + ahead, aperture));
                     var rim = center + ring.transform.right * (aperture + .05f);
                     Assert.IsFalse(ring.Crosses(rim - ahead, rim + ahead, aperture));
+                    Assert.IsFalse(ring.Crosses(center - ahead * 2, center - ahead * .5f, aperture));
                 }
             }
             finally { if (opened) EditorSceneManager.CloseScene(scene,true); }

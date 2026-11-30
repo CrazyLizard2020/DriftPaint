@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DriftPaint.Save;
 using UnityEngine;
 
 namespace DriftPaint.UI.Options
@@ -6,9 +7,6 @@ namespace DriftPaint.UI.Options
     /// <summary>Restaura la pantalla antes de cargar la primera escena y conserva la elección entre partidas.</summary>
     internal static class DisplaySettings
     {
-        const string WidthKey = "driftpaint.display.width";
-        const string HeightKey = "driftpaint.display.height";
-        const string FullscreenKey = "driftpaint.display.fullscreen";
         static readonly List<Vector2Int> Sizes = new List<Vector2Int>();
         static int _request;
         internal static int Selected { get; private set; }
@@ -31,9 +29,10 @@ namespace DriftPaint.UI.Options
             Sizes.Sort((a, b) => a.x == b.x ? b.y.CompareTo(a.y) : b.x.CompareTo(a.x));
             Sizes.Insert(0, native);
 
-            var saved = new Vector2Int(PlayerPrefs.GetInt(WidthKey, native.x), PlayerPrefs.GetInt(HeightKey, native.y));
+            SaveData data = SaveSystem.Data;
+            var saved = new Vector2Int(data.ScreenWidth, data.ScreenHeight);
             Selected = Mathf.Max(0, Sizes.IndexOf(saved));
-            Fullscreen = PlayerPrefs.GetInt(FullscreenKey, 1) != 0;
+            Fullscreen = data.Fullscreen;
             Apply();
         }
 
@@ -59,21 +58,19 @@ namespace DriftPaint.UI.Options
 
         internal static void RestoreDefaults()
         {
-            PlayerPrefs.DeleteKey(WidthKey);
-            PlayerPrefs.DeleteKey(HeightKey);
-            PlayerPrefs.DeleteKey(FullscreenKey);
-            PlayerPrefs.Save();
             Selected = 0;
             Fullscreen = true;
-            Apply();
+            SaveAndApply();
         }
 
         static void SaveAndApply()
         {
-            PlayerPrefs.SetInt(WidthKey, Size.x);
-            PlayerPrefs.SetInt(HeightKey, Size.y);
-            PlayerPrefs.SetInt(FullscreenKey, Fullscreen ? 1 : 0);
-            PlayerPrefs.Save();
+            SaveData data = SaveSystem.Data;
+            // La resolución nativa (la primera de la lista) se guarda como 0 para seguir al monitor si cambia.
+            data.ScreenWidth = Selected == 0 ? 0 : Size.x;
+            data.ScreenHeight = Selected == 0 ? 0 : Size.y;
+            data.Fullscreen = Fullscreen;
+            SaveSystem.Save();
             Apply();
         }
 
