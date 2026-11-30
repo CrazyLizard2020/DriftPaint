@@ -99,7 +99,7 @@ MonoBehaviour:
     _selection: 1
     _volume: 0.8
     _volumeVariation: 0
-    _pitchVariation: 0.03
+    _pitchVariation: 0.05
   _matchStart:
     _clips:
     - {fileID: 8300000, guid: 45be1406b33ba274c9190443a5576f9f, type: 3}
