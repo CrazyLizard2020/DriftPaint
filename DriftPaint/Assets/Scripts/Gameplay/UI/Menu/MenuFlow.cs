@@ -1,4 +1,5 @@
 using System.Collections;
+using DriftPaint.Audio;
 using DriftPaint.Match;
 using DriftPaint.Net;
 using TMPro;
@@ -27,8 +28,14 @@ namespace DriftPaint.UI.Menu
         [SerializeField] TMP_Text _errorText;
         [SerializeField] Button _errorCloseButton;
 
+        [Header("Sonido")]
+        [Tooltip("Biblioteca de efectos: su sonido de arranque (Interfaz) suena cuando el host empieza la partida.")]
+        [SerializeField] SfxLibrarySO _uiSfx;
+
         INetworkMediator _mediator;
         bool _loadingMatch;
+        // El host empezó la partida desde el lobby: suena el arranque cuando empiece la carga.
+        bool _matchStartSfxPending;
         Coroutine _waitingForMenu;
 
         void Awake()
@@ -102,10 +109,17 @@ namespace DriftPaint.UI.Menu
             }
         }
 
-        void OnPhaseChanged(MatchPhase phase) => TryLoadMatch(phase);
+        void OnPhaseChanged(MatchPhase phase)
+        {
+            // La sala pasa a jugar mientras estamos en el lobby: el host la empezó. Al entrar o volver
+            // a una partida ya empezada la carga llega por el cambio de estado y no suena.
+            if (!phase.IsBetweenMatches() && _lobby != null && _lobby.activeInHierarchy) _matchStartSfxPending = true;
+            TryLoadMatch(phase);
+        }
 
         void TryLoadMatch(MatchPhase phase)
         {
+            if (phase.IsBetweenMatches()) _matchStartSfxPending = false;
             if (_loadingMatch || _mediator.State != ConnectionState.InRoom || phase.IsBetweenMatches()) return;
             // OnEnable del menú puede ocurrir antes de que termine la vuelta desde resultados.
             if (SceneLoader.IsLoading)
@@ -126,6 +140,8 @@ namespace DriftPaint.UI.Menu
 
             _loadingMatch = SceneLoader.Load(scene, keepReceivedObjects: true);
             if (!_loadingMatch) return;
+            if (_matchStartSfxPending && _uiSfx != null) UiSfx.PlaySting(_uiSfx.MatchStart);
+            _matchStartSfxPending = false;
             SetBusy("CARGANDO PARTIDA...");
             // También al volver a una partida empezada: ahí se cierra apenas termina de cargar la escena.
             Loading.LoadingScreen.Show(mapId);

@@ -39,15 +39,28 @@ namespace DriftPaint.EditorTools
             ("championship_booth", "MusicTrack_ChampionshipBooth", "Main Menu - Championship Booth.ogg"),
             ("synthpaint_1", "MusicTrack_Synthpaint1", "Combat Music - Synthpaint 1.ogg"),
             ("roadrift", "MusicTrack_Roadrift", "Combat Music - Roadrift.ogg"),
+            ("blazin_beat", "MusicTrack_BlazinBeat", "Initial_D/m.o.v.e - Blazin_ Beat.mp3"),
+            ("dancing", "MusicTrack_Dancing", "Initial_D/Vicky Vale - Dancing.mp3"),
+            ("dont_stop_the_music", "MusicTrack_DontStopTheMusic", "Initial_D/Initial D - DON_T STOP THE MUSIC.mp3"),
+            ("gas_gas_gas", "MusicTrack_GasGasGas", "Initial_D/Manuel - Gas Gas Gas.mp3"),
+            ("night_of_fire", "MusicTrack_NightOfFire", "Initial_D/Initial D - Night Of Fire.mp3"),
+            ("stay", "MusicTrack_Stay", "Initial_D/Initial D - STAY.mp3"),
         };
 
-        // Contexto de música y id de la pista que suena en él.
-        static readonly (string context, string trackId)[] Routes =
+        // Temas de los mapas: en cada partida se sortea uno de la lista.
+        static readonly string[] MapTrackIds =
+            { "blazin_beat", "dancing", "dont_stop_the_music", "gas_gas_gas", "night_of_fire", "stay" };
+
+        // Contexto de música e ids de los temas posibles en él.
+        static readonly (string context, string[] trackIds)[] Routes =
         {
-            (MusicContexts.Menu, "championship_booth"),
-            (MapCatalog.GraffithasiaId, "synthpaint_1"),
-            (MapCatalog.RoyalDriftRoadId, "roadrift"),
+            (MusicContexts.Menu, new[] { "championship_booth" }),
+            (MapCatalog.GraffithasiaId, MapTrackIds),
+            (MapCatalog.RoyalDriftRoadId, MapTrackIds),
         };
+
+        // Pistas que no están en ninguna lista pero se pueden pedir por id (por ejemplo, desde Live Ops).
+        static readonly string[] ExtraTrackIds = { "synthpaint_1", "roadrift" };
 
         // Filas de la lista de controles: nombre visible, acción de teclado, acción de joystick y texto fijo de teclado.
         static readonly (string label, string keyboard, string gamepad, string fixedKeyboard)[] Controls =
@@ -135,8 +148,16 @@ namespace DriftPaint.EditorTools
             {
                 SerializedProperty route = routes.GetArrayElementAtIndex(i);
                 route.FindPropertyRelative("Context").stringValue = Routes[i].context;
-                route.FindPropertyRelative("Track").objectReferenceValue = tracks[Routes[i].trackId];
+                SerializedProperty list = route.FindPropertyRelative("Tracks");
+                string[] ids = Routes[i].trackIds;
+                list.arraySize = ids.Length;
+                for (int j = 0; j < ids.Length; j++)
+                    list.GetArrayElementAtIndex(j).objectReferenceValue = tracks[ids[j]];
             }
+            SerializedProperty extras = so.FindProperty("_extraTracks");
+            extras.arraySize = ExtraTrackIds.Length;
+            for (int i = 0; i < ExtraTrackIds.Length; i++)
+                extras.GetArrayElementAtIndex(i).objectReferenceValue = tracks[ExtraTrackIds[i]];
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(library);
             Debug.Log($"Biblioteca de música creada en {ScriptableObjectPaths.MusicLibrary}.", library);

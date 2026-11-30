@@ -80,6 +80,11 @@ namespace DriftPaint.Audio
         Channel _b;
         Channel _current;
         string _context;
+        // Tema sorteado al entrar al contexto actual: queda fijo hasta el próximo PlayContext, así un
+        // cambio remoto que llega o se va en medio de la partida no vuelve a sortear.
+        MusicTrack _contextTrack;
+        // Último tema sorteado en cada contexto, para no repetirlo en la siguiente partida del mismo mapa.
+        readonly Dictionary<string, MusicTrack> _lastDrawn = new Dictionary<string, MusicTrack>(StringComparer.OrdinalIgnoreCase);
         readonly Stack<Snapshot> _overrides = new Stack<Snapshot>();
 
         /// <summary>El administrador de música. Si no existe se crea uno que sobrevive a los cambios de escena.</summary>
@@ -168,19 +173,25 @@ namespace DriftPaint.Audio
         }
 
         /// <summary>
-        /// Música de una pantalla o mapa. Descarta las pistas que estaban encima con <see cref="PushOverride"/>,
-        /// porque pertenecían a la pantalla anterior.
+        /// Música de una pantalla o mapa. Si el contexto tiene varios temas, sortea uno nuevo cada vez que se
+        /// llama (por ejemplo, al arrancar cada partida) y lo mantiene hasta la próxima llamada.
+        /// Descarta las pistas que estaban encima con <see cref="PushOverride"/>, porque pertenecían a la
+        /// pantalla anterior.
         /// </summary>
         public void PlayContext(string context, float? fade = null)
         {
             _context = context;
             _overrides.Clear();
+            _contextTrack = DrawTrack(context);
             MusicTrack track = ResolveContext(context);
             if (track == null) Debug.LogWarning($"MusicManager: no hay música para el contexto \"{context}\".");
             Play(track, fade);
         }
 
-        /// <summary>Pista del contexto: primero el cambio remoto, si hay, y si no la biblioteca.</summary>
+        /// <summary>
+        /// Pista del contexto: primero el cambio remoto, si hay; si no, el tema sorteado al entrar al contexto
+        /// actual, o un sorteo nuevo si se pregunta por otro contexto.
+        /// </summary>
         public MusicTrack ResolveContext(string context)
         {
             if (!string.IsNullOrEmpty(context) && ContextOverrides.TryGetValue(context, out string trackId))
@@ -189,7 +200,20 @@ namespace DriftPaint.Audio
                 if (remote != null) return remote;
                 Debug.LogWarning($"MusicManager: la pista \"{trackId}\" pedida para \"{context}\" no está en la biblioteca.");
             }
+            if (_contextTrack != null && string.Equals(context, _context, StringComparison.OrdinalIgnoreCase))
+                return _contextTrack;
             return _library != null ? _library.ForContext(context) : null;
+        }
+
+        /// <summary>Sortea un tema de la lista del contexto, sin repetir el anterior si la biblioteca lo pide.</summary>
+        MusicTrack DrawTrack(string context)
+        {
+            if (_library == null || string.IsNullOrEmpty(context)) return null;
+            MusicTrack avoid = null;
+            if (_library.AvoidRepeat) _lastDrawn.TryGetValue(context, out avoid);
+            MusicTrack track = _library.ForContext(context, avoid);
+            if (track != null) _lastDrawn[context] = track;
+            return track;
         }
 
         public MusicTrack FindTrack(string id) => _library != null ? _library.Find(id) : null;
