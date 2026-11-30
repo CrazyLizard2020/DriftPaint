@@ -1,51 +1,54 @@
 using System;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace DriftPaint.Audio
 {
     /// <summary>
-    /// Un efecto con una versión por idioma, como las voces de la largada. Suena la del idioma de este cliente;
-    /// si el idioma no tiene versión no suena nada.
+    /// Un efecto con una versión por idioma, como las voces de la largada. El clip sale de una entrada de una
+    /// Asset Table de Localization: se carga solo el del idioma de este cliente y se recarga al cambiar de idioma.
+    /// Si el idioma no tiene versión no suena nada.
     /// </summary>
     [Serializable]
     public class LocalizedSfxClip
     {
-        [Serializable]
-        public class Entry
-        {
-            [Tooltip("Código del idioma en Localization, como \"es\" o \"ja\".")]
-            [SerializeField] string _language;
-            [SerializeField] SfxClip _clip = new SfxClip();
+        [Tooltip("Entrada de la Asset Table con un clip por idioma.")]
+        [SerializeField] LocalizedAudioClip _clip = new LocalizedAudioClip();
+        [SerializeField, Range(0f, 1.5f)] float _volume = 1f;
 
-            public string Language => _language;
-            public SfxClip Clip => _clip;
+        // Clip cargado del idioma actual: no se guarda en el asset.
+        [NonSerialized] SfxClip _current;
+        [NonSerialized] bool _loading;
 
-            public Entry() { }
+        public bool HasClips => _clip != null && !_clip.IsEmpty;
 
-            public Entry(string language, SfxClip clip)
-            {
-                _language = language;
-                _clip = clip;
-            }
-        }
-
-        [SerializeField] Entry[] _languages = new Entry[0];
-
-        public bool HasClips => _languages != null && _languages.Length > 0;
+        /// <summary>El efecto del idioma actual, o null si no hay o todavía no cargó.</summary>
+        public SfxClip Current => _current;
 
         public LocalizedSfxClip() { }
 
-        public LocalizedSfxClip(Entry[] languages) => _languages = languages;
-
-        /// <summary>La versión del idioma actual, o null si no hay.</summary>
-        public SfxClip Current => For(GameLanguage.Code);
-
-        public SfxClip For(string language)
+        public LocalizedSfxClip(LocalizedAudioClip clip, float volume)
         {
-            if (!HasClips || string.IsNullOrEmpty(language)) return null;
-            foreach (Entry entry in _languages)
-                if (entry != null && entry.Language == language) return entry.Clip;
-            return null;
+            _clip = clip;
+            _volume = volume;
         }
+
+        /// <summary>Empieza a cargar el clip del idioma actual y sigue los cambios de idioma hasta <see cref="Release"/>.</summary>
+        public void Load()
+        {
+            if (_loading || !HasClips) return;
+            _loading = true;
+            _clip.AssetChanged += OnClipChanged;
+        }
+
+        public void Release()
+        {
+            if (!_loading) return;
+            _loading = false;
+            _clip.AssetChanged -= OnClipChanged;
+            _current = null;
+        }
+
+        void OnClipChanged(AudioClip clip) => _current = clip != null ? new SfxClip(new[] { clip }, _volume, 0f) : null;
     }
 }

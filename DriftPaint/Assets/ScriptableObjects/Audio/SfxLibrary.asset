@@ -60,73 +60,25 @@ MonoBehaviour:
     _volumeVariation: 0
     _pitchVariation: 0
   _readyVoice:
-    _languages:
-    - _language: en
-      _clip:
-        _clips:
-        - {fileID: 8300000, guid: 52bf957bb5fc60e4a87a17ba43dce1a4, type: 3}
-        _selection: 1
-        _volume: 1.2
-        _volumeVariation: 0
-        _pitchVariation: 0
-    - _language: es
-      _clip:
-        _clips:
-        - {fileID: 8300000, guid: 2d83984ff60edf8419d0ea362bae77aa, type: 3}
-        _selection: 1
-        _volume: 1.2
-        _volumeVariation: 0
-        _pitchVariation: 0
-    - _language: ja
-      _clip:
-        _clips:
-        - {fileID: 8300000, guid: 32eb610786bc18b42b97e733e288bd82, type: 3}
-        _selection: 1
-        _volume: 1.2
-        _volumeVariation: 0
-        _pitchVariation: 0
-    - _language: zh
-      _clip:
-        _clips:
-        - {fileID: 8300000, guid: 3b06eb601a60b614db629afe88a5963d, type: 3}
-        _selection: 1
-        _volume: 1.2
-        _volumeVariation: 0
-        _pitchVariation: 0
+    _clip:
+      m_TableReference:
+        m_TableCollectionName: GUID:5544526b9b19f0b4f9191da37a4ea9b8
+      m_TableEntryReference:
+        m_KeyId: 6359175168
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+    _volume: 1
   _goVoice:
-    _languages:
-    - _language: en
-      _clip:
-        _clips:
-        - {fileID: 8300000, guid: 44e9f13319c8318468aa2ef5e05648f2, type: 3}
-        _selection: 1
-        _volume: 1.2
-        _volumeVariation: 0
-        _pitchVariation: 0
-    - _language: es
-      _clip:
-        _clips:
-        - {fileID: 8300000, guid: 428e7535146e2974980907776a2fb158, type: 3}
-        _selection: 1
-        _volume: 1.2
-        _volumeVariation: 0
-        _pitchVariation: 0
-    - _language: ja
-      _clip:
-        _clips:
-        - {fileID: 8300000, guid: 863154a602919cb4a9832e159014f57a, type: 3}
-        _selection: 1
-        _volume: 1.2
-        _volumeVariation: 0
-        _pitchVariation: 0
-    - _language: zh
-      _clip:
-        _clips:
-        - {fileID: 8300000, guid: 3a24f329bd3866c4aaf549a37a8333a9, type: 3}
-        _selection: 1
-        _volume: 1.2
-        _volumeVariation: 0
-        _pitchVariation: 0
+    _clip:
+      m_TableReference:
+        m_TableCollectionName: GUID:5544526b9b19f0b4f9191da37a4ea9b8
+      m_TableEntryReference:
+        m_KeyId: 3058257920
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+    _volume: 1
   _ringCounter:
     _clips:
     - {fileID: 8300000, guid: 0da6e4696292a9245a29d968d0e71b23, type: 3}

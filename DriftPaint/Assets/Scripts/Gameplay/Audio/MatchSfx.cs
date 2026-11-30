@@ -57,6 +57,12 @@ namespace DriftPaint.Audio
                 _weapons.ImpactShown += OnImpact;
             }
             if (_barrels != null) _barrels.BarrelDropped += OnBarrelDropped;
+            // Las voces se cargan al entrar, así el 3 y la largada no esperan al disco.
+            if (_library != null)
+            {
+                _library.ReadyVoice.Load();
+                _library.GoVoice.Load();
+            }
         }
 
         void OnDisable()
@@ -68,6 +74,11 @@ namespace DriftPaint.Audio
                 _weapons.ImpactShown -= OnImpact;
             }
             if (_barrels != null) _barrels.BarrelDropped -= OnBarrelDropped;
+            if (_library != null)
+            {
+                _library.ReadyVoice.Release();
+                _library.GoVoice.Release();
+            }
         }
 
         void Update()
