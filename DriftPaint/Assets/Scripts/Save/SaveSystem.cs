@@ -30,11 +30,15 @@ namespace DriftPaint.Save
         /// <summary>Datos guardados. Si no hay archivo o no se puede leer, arranca con los valores por defecto.</summary>
         public static SaveData Data => _data ??= Load();
 
-        /// <summary>Ruta del archivo. Cambiarla (por ejemplo en las pruebas) descarta los datos cargados.</summary>
+        /// <summary>Carpeta donde se guardan los archivos de todas las copias del juego.</summary>
+        public static string Folder => Path.Combine(Application.persistentDataPath, "Save");
+
+        public const string Extension = ".sav";
+
+        /// <summary>Ruta del archivo de esta copia. Cambiarla (por ejemplo en las pruebas) descarta los datos cargados.</summary>
         public static string FilePath
         {
-            get => _filePath ??= Path.Combine(Application.persistentDataPath, "Save",
-                $"driftpaint_{Hash128.Compute(Application.dataPath)}.sav");
+            get => _filePath ??= Path.Combine(Folder, $"driftpaint_{Hash128.Compute(Application.dataPath)}{Extension}");
             set
             {
                 _filePath = value;
@@ -45,21 +49,19 @@ namespace DriftPaint.Save
         /// <summary>Escribe los datos actuales en disco. Si falla, avisa en la consola y el juego sigue.</summary>
         public static void Save()
         {
-            string path = FilePath;
+            Data.Version = SaveMigrations.CurrentVersion;
             try
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(path));
-                // Se escribe aparte y después se reemplaza, así un corte a mitad de camino no rompe el archivo.
-                string temp = path + ".tmp";
-                File.WriteAllBytes(temp, Encrypt(JsonUtility.ToJson(Data)));
-                if (File.Exists(path)) File.Delete(path);
-                File.Move(temp, path);
+                WriteJson(FilePath, JsonUtility.ToJson(Data));
             }
             catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
             {
-                Debug.LogWarning($"[Save] No se pudo guardar en {path}: {exception.Message}");
+                Debug.LogWarning($"[Save] No se pudo guardar en {FilePath}: {exception.Message}");
             }
         }
+
+        /// <summary>Descarta los datos en memoria para leerlos otra vez del archivo (por ejemplo, después de editarlo a mano).</summary>
+        public static void Reload() => _data = null;
 
         /// <summary>Borra el archivo y vuelve a los valores por defecto.</summary>
         public static void Delete()
@@ -68,19 +70,67 @@ namespace DriftPaint.Save
             _data = null;
         }
 
+        /// <summary>Desencripta un archivo de guardado y devuelve su JSON. Lanza CryptographicException si está dañado.</summary>
+        public static string ReadJson(string path) => Decrypt(File.ReadAllBytes(path));
+
+        /// <summary>Encripta el JSON y lo escribe. Pasa por un archivo temporal, así un corte a mitad de camino no rompe el anterior.</summary>
+        public static void WriteJson(string path, string json)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            string temp = path + ".tmp";
+            File.WriteAllBytes(temp, Encrypt(json));
+            if (File.Exists(path)) File.Delete(path);
+            File.Move(temp, path);
+        }
+
         static SaveData Load()
         {
             string path = FilePath;
-            if (!File.Exists(path)) return new SaveData();
+            if (!File.Exists(path)) return new SaveData { Version = SaveMigrations.CurrentVersion };
+
+            string json;
+            SaveData data;
             try
             {
-                return JsonUtility.FromJson<SaveData>(Decrypt(File.ReadAllBytes(path))) ?? new SaveData();
+                json = ReadJson(path);
+                data = JsonUtility.FromJson<SaveData>(json) ?? throw new ArgumentException("Archivo vacío.");
             }
             catch (Exception exception) when (exception is CryptographicException || exception is ArgumentException ||
                                               exception is IOException)
             {
-                Debug.LogWarning($"[Save] El archivo {path} está dañado o fue modificado. Se usan los valores por defecto.");
-                return new SaveData();
+                // Se conserva una copia para poder revisarla. El próximo guardado escribe un archivo nuevo.
+                Backup(path, ".bad");
+                Debug.LogWarning($"[Save] El archivo {path} está dañado o fue modificado ({exception.Message}). " +
+                                 "Se guardó una copia .bad y se usan los valores por defecto.");
+                return new SaveData { Version = SaveMigrations.CurrentVersion };
+            }
+
+            if (data.Version > SaveMigrations.CurrentVersion)
+                Debug.LogWarning($"[Save] El archivo es de la versión {data.Version} y este build usa la " +
+                                 $"{SaveMigrations.CurrentVersion}. Se ignoran los datos que no conoce.");
+
+            int fileVersion = data.Version;
+            bool migrated = SaveMigrations.Migrate(data, json);
+            data.Normalize();
+            if (migrated)
+            {
+                Backup(path, $".v{fileVersion}.bak");
+                _data = data;
+                Save();
+                Debug.Log($"[Save] Archivo migrado de la versión {fileVersion} a la {data.Version}.");
+            }
+            return data;
+        }
+
+        static void Backup(string path, string suffix)
+        {
+            try
+            {
+                File.Copy(path, path + suffix, true);
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[Save] No se pudo copiar {path}: {exception.Message}");
             }
         }
 

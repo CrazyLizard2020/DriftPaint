@@ -26,7 +26,8 @@ namespace DriftPaint.Tests
         public void RestoreSave()
         {
             SaveSystem.Delete();
-            if (File.Exists(_path + ".tmp")) File.Delete(_path + ".tmp");
+            foreach (string extra in Directory.GetFiles(Path.GetDirectoryName(_path), Path.GetFileName(_path) + ".*"))
+                File.Delete(extra);
             SaveSystem.FilePath = _previousPath;
         }
 
@@ -89,6 +90,71 @@ namespace DriftPaint.Tests
             LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"\[Save\].*dañado"));
             Reopen();
             Assert.AreEqual("", SaveSystem.Data.Nickname);
+            Assert.IsTrue(File.Exists(_path + ".bad"), "Se conserva una copia del archivo dañado.");
+        }
+
+        [Test]
+        public void ElJsonEditadoAManoSeLeeYSeCorrigenLosValoresImposibles()
+        {
+            SaveSystem.WriteJson(_path, "{\"Version\":1,\"Nickname\":\"Editado\",\"MusicVolume\":5," +
+                                        "\"ScreenWidth\":-20,\"Stats\":{\"Matches\":2,\"Wins\":9,\"BestPaintPercent\":300}}");
+            StringAssert.Contains("\"Nickname\":\"Editado\"", SaveSystem.ReadJson(_path));
+
+            Reopen();
+            Assert.AreEqual("Editado", SaveSystem.Data.Nickname);
+            Assert.AreEqual(1f, SaveSystem.Data.MusicVolume);
+            Assert.AreEqual(0.8f, SaveSystem.Data.EffectsVolume, "Un campo que falta toma su valor por defecto.");
+            Assert.AreEqual(0, SaveSystem.Data.ScreenWidth);
+            Assert.AreEqual(2, SaveSystem.Data.Stats.Wins);
+            Assert.AreEqual(100, SaveSystem.Data.Stats.BestPaintPercent);
+        }
+
+        [Test]
+        public void LasMigracionesCorrenEnOrdenYLeenCamposQueYaNoExisten()
+        {
+            // Simula un formato 1 con un campo "Piloto" que en la versión 2 pasó a ser Nickname.
+            const string json = "{\"Version\":1,\"Piloto\":\"Viejo\"}";
+            var data = JsonUtility.FromJson<SaveData>(json);
+            var order = "";
+            var steps = new SaveMigrations.Step[]
+            {
+                (d, original) => { d.Nickname = JsonUtility.FromJson<FormatoV1>(original).Piloto; order += "1>2 "; },
+                (d, original) => { d.Nickname = d.Nickname.ToUpperInvariant(); order += "2>3"; }
+            };
+
+            Assert.IsTrue(SaveMigrations.Migrate(data, json, steps, 3));
+            Assert.AreEqual(3, data.Version);
+            Assert.AreEqual("VIEJO", data.Nickname);
+            Assert.AreEqual("1>2 2>3", order);
+            Assert.IsFalse(SaveMigrations.Migrate(data, json, steps, 3), "Un archivo al día no se vuelve a migrar.");
+        }
+
+        [Test]
+        public void UnArchivoSinVersionSeTrataComoLaPrimera()
+        {
+            var data = JsonUtility.FromJson<SaveData>("{\"Version\":0}");
+            int calls = 0;
+            SaveMigrations.Migrate(data, "{}", new SaveMigrations.Step[] { (d, j) => calls++ }, 2);
+            Assert.AreEqual(2, data.Version);
+            Assert.AreEqual(1, calls);
+        }
+
+        [Test]
+        public void SeGuardaConLaVersionActualYUnArchivoMasNuevoAvisa()
+        {
+            SaveSystem.Save();
+            StringAssert.Contains($"\"Version\":{SaveMigrations.CurrentVersion}", SaveSystem.ReadJson(_path));
+
+            SaveSystem.WriteJson(_path, $"{{\"Version\":{SaveMigrations.CurrentVersion + 1},\"Nickname\":\"Futuro\"}}");
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(@"\[Save\].*versión"));
+            Reopen();
+            Assert.AreEqual("Futuro", SaveSystem.Data.Nickname);
+        }
+
+        [Serializable]
+        class FormatoV1
+        {
+            public string Piloto;
         }
 
         [Test]

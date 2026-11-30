@@ -9,7 +9,10 @@ namespace DriftPaint.Save
     [Serializable]
     public sealed class SaveData
     {
-        /// <summary>Formato del archivo, por si algún día hace falta convertir datos viejos.</summary>
+        /// <summary>
+        /// Formato con el que se escribió el archivo. Un archivo sin este campo es de la versión 1. Ver
+        /// <see cref="SaveMigrations"/>.
+        /// </summary>
         public int Version = 1;
 
         // Perfil
@@ -34,6 +37,28 @@ namespace DriftPaint.Save
 
         /// <summary>Reserva de la última partida en curso (JSON de NetworkManager) para volver a ella.</summary>
         public string LastMatch = "";
+
+        /// <summary>
+        /// Corrige valores imposibles que pueden venir de un archivo editado a mano: textos nulos,
+        /// volúmenes fuera de 0 a 1, resoluciones o estadísticas negativas.
+        /// </summary>
+        public void Normalize()
+        {
+            NetworkId ??= "";
+            Nickname ??= "";
+            CarId ??= "";
+            Language ??= "";
+            LastMatch ??= "";
+            MasterVolume = Clamp01(MasterVolume);
+            MusicVolume = Clamp01(MusicVolume);
+            EffectsVolume = Clamp01(EffectsVolume);
+            ScreenWidth = Math.Max(0, ScreenWidth);
+            ScreenHeight = Math.Max(0, ScreenHeight);
+            Stats ??= new PlayerStats();
+            Stats.Normalize();
+        }
+
+        static float Clamp01(float value) => float.IsNaN(value) ? 1f : Math.Max(0f, Math.Min(1f, value));
     }
 
     /// <summary>Progreso del jugador en partidas online.</summary>
@@ -62,6 +87,15 @@ namespace DriftPaint.Save
             TotalPaintPercent += paintPercent;
             BestPaintPercent = Math.Max(BestPaintPercent, paintPercent);
             return true;
+        }
+
+        internal void Normalize()
+        {
+            Matches = Math.Max(0, Matches);
+            Wins = Math.Max(0, Math.Min(Wins, Matches));
+            BestPaintPercent = Math.Max(0, Math.Min(100, BestPaintPercent));
+            TotalPaintPercent = (int)Math.Max(0L, Math.Min(Matches * 100L, TotalPaintPercent));
+            LastMatchId ??= "";
         }
     }
 }
