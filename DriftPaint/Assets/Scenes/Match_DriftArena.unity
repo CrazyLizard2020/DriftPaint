@@ -20,9 +20,9 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.66313726, g: 0.5327451, b: 0.80470586, a: 0.95}
-  m_AmbientEquatorColor: {r: 0.63058823, g: 0.46117648, b: 0.48627454, a: 0.8}
-  m_AmbientGroundColor: {r: 0.3254902, g: 0.3137255, b: 0.39215687, a: 1}
+  m_AmbientSkyColor: {r: 0.76, g: 0.66, b: 0.91, a: 1}
+  m_AmbientEquatorColor: {r: 0.63, g: 0.48, b: 0.65, a: 1}
+  m_AmbientGroundColor: {r: 0.29, g: 0.25, b: 0.39, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -1294,6 +1294,7 @@ GameObject:
   - component: {fileID: 70762566}
   - component: {fileID: 70762565}
   - component: {fileID: 70762564}
+  - component: {fileID: 70762568}
   m_Layer: 0
   m_Name: Fullscreen
   m_TagString: Untagged
@@ -1340,7 +1341,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -1416,6 +1417,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 70762562}
   m_CullTransparentMesh: 1
+--- !u!114 &70762568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70762562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 70762566}
+  _labels:
+  - {fileID: 1790801992}
+  _highlighted:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 0.34901962, g: 0.9529412, b: 1, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &83433207
 GameObject:
   m_ObjectHideFlags: 0
@@ -3521,6 +3546,7 @@ GameObject:
   - component: {fileID: 237993922}
   - component: {fileID: 237993921}
   - component: {fileID: 237993924}
+  - component: {fileID: 237993925}
   m_Layer: 0
   m_Name: Close Button
   m_TagString: Untagged
@@ -3618,7 +3644,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -3643,6 +3669,30 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &237993925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237993919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 237993922}
+  _labels:
+  - {fileID: 1504046732}
+  _highlighted:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 0.34901962, g: 0.9529412, b: 1, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &249598523
 GameObject:
   m_ObjectHideFlags: 0
@@ -4099,6 +4149,7 @@ RectTransform:
   - {fileID: 428969358}
   - {fileID: 1416851524}
   - {fileID: 2107700001}
+  - {fileID: 364757109}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5793,6 +5844,83 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 355595042}
   m_CullTransparentMesh: 1
+--- !u!1 &364757108
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 364757109}
+  - component: {fileID: 364757110}
+  m_Layer: 0
+  m_Name: Match Feed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &364757109
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364757108}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1045346087}
+  m_Father: {fileID: 253532005}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -40, y: -104}
+  m_SizeDelta: {x: 600, y: 300}
+  m_Pivot: {x: 1, y: 1}
+--- !u!114 &364757110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364757108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd649c641daa6f345bf1e520c1bb500c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.Feed.MatchFeed
+  _match: {fileID: 2063104693}
+  _palette: {fileID: 11400000, guid: fd67b0af40d4086448c638f70bb67243, type: 2}
+  _template: {fileID: 1045346088}
+  _maxVisible: 5
+  _holdSeconds: 4
+  _lifeSeconds: 6
+  _pushedFadeSeconds: 0.25
+  _matchMessageGap: 5
+  _slideSpeed: 14
+  _spacing: 8
+  _leadMargin: 150
+  _leadGraceSeconds: 15
+  _joinedColor: {r: 0.094, g: 0.874, b: 0.941, a: 1}
+  _leftColor: {r: 0.91, g: 0.29, b: 0.23, a: 1}
+  _infoColor: {r: 0.96, g: 0.97, b: 0.98, a: 1}
+  _mvpColor: {r: 1, g: 0.78, b: 0.2, a: 1}
+  _joinedText: '{0} se ha conectado'
+  _rejoinedText: '{0} se ha reconectado'
+  _disconnectedText: '{0} se ha desconectado'
+  _leftText: "{0} abandon\xF3 la partida"
+  _timedOutText: "{0} no volvi\xF3 a tiempo"
+  _newHostText: '{0} es ahora el host'
+  _connectionLostText: "Se perdi\xF3 la conexi\xF3n. Reconectando..."
+  _localRejoinedText: Volviste a la partida
+  _mvpText: '{0} es ahora el MVP'
+  _mvpStolenText: '{0} le ha arrebatado el MVP a {1}'
+  _leadText: "\xA1El equipo {0} toma la delantera!"
+  _lastMinuteText: "\xA1\xDAltimo minuto!"
 --- !u!1 &390469970
 GameObject:
   m_ObjectHideFlags: 0
@@ -6316,6 +6444,7 @@ GameObject:
   - component: {fileID: 423590183}
   - component: {fileID: 423590182}
   - component: {fileID: 423590181}
+  - component: {fileID: 423590185}
   m_Layer: 0
   m_Name: Windowed
   m_TagString: Untagged
@@ -6362,7 +6491,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -6438,6 +6567,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 423590179}
   m_CullTransparentMesh: 1
+--- !u!114 &423590185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423590179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 423590183}
+  _labels:
+  - {fileID: 1335454110}
+  _highlighted:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 0.34901962, g: 0.9529412, b: 1, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &424320303
 GameObject:
   m_ObjectHideFlags: 0
@@ -8050,6 +8203,7 @@ GameObject:
   - component: {fileID: 479341421}
   - component: {fileID: 479341420}
   - component: {fileID: 479341424}
+  - component: {fileID: 479341425}
   m_Layer: 0
   m_Name: Leave Button
   m_TagString: Untagged
@@ -8162,7 +8316,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -8187,6 +8341,30 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &479341425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479341418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 479341422}
+  _labels:
+  - {fileID: 1397851360}
+  _highlighted:
+    fill: {r: 0.09411765, g: 0.8745098, b: 0.9411765, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &487039401
 GameObject:
   m_ObjectHideFlags: 0
@@ -8377,6 +8555,7 @@ GameObject:
   - component: {fileID: 498403815}
   - component: {fileID: 498403818}
   - component: {fileID: 498403819}
+  - component: {fileID: 498403820}
   m_Layer: 0
   m_Name: Rematch Button
   m_TagString: Untagged
@@ -8476,7 +8655,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -8516,6 +8695,30 @@ MonoBehaviour:
   m_EffectColor: {r: 0.039215688, g: 0.07058824, b: 0.15294118, a: 0.88235295}
   m_EffectDistance: {x: 4, y: -7}
   m_UseGraphicAlpha: 1
+--- !u!114 &498403820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 498403813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 498403816}
+  _labels:
+  - {fileID: 1019949237}
+  _highlighted:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 0.34901962, g: 0.9529412, b: 1, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &501438441
 GameObject:
   m_ObjectHideFlags: 0
@@ -12276,6 +12479,7 @@ GameObject:
   - component: {fileID: 753422741}
   - component: {fileID: 753422740}
   - component: {fileID: 753422744}
+  - component: {fileID: 753422745}
   m_Layer: 0
   m_Name: Restore Defaults
   m_TagString: Untagged
@@ -12389,7 +12593,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -12414,6 +12618,30 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &753422745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753422738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 753422742}
+  _labels:
+  - {fileID: 346876835}
+  _highlighted:
+    fill: {r: 0.09411765, g: 0.8745098, b: 0.9411765, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &767061632
 GameObject:
   m_ObjectHideFlags: 0
@@ -14276,6 +14504,7 @@ GameObject:
   - component: {fileID: 919183568}
   - component: {fileID: 919183567}
   - component: {fileID: 919183570}
+  - component: {fileID: 919183571}
   m_Layer: 0
   m_Name: Cancel
   m_TagString: Untagged
@@ -14373,7 +14602,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 1964747861}
     m_SelectOnRight: {fileID: 1964747861}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -14398,6 +14627,30 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &919183571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919183565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 919183568}
+  _labels:
+  - {fileID: 1100667313}
+  _highlighted:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 0.34901962, g: 0.9529412, b: 1, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &919298249
 GameObject:
   m_ObjectHideFlags: 0
@@ -16370,6 +16623,126 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.TranslatedLabel
   _key: REVANCHA
+--- !u!1 &1045346086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1045346087}
+  - component: {fileID: 1045346092}
+  - component: {fileID: 1045346091}
+  - component: {fileID: 1045346090}
+  - component: {fileID: 1045346089}
+  - component: {fileID: 1045346088}
+  m_Layer: 0
+  m_Name: Entry Template
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1045346087
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045346086}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1706907151}
+  - {fileID: 1262225557}
+  m_Father: {fileID: 364757109}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 600, y: 52}
+  m_Pivot: {x: 1, y: 1}
+--- !u!114 &1045346088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045346086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45ea91f9b82f3b14d9a0282bbaf17e7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.Feed.FeedEntryView
+  _group: {fileID: 1045346092}
+  _accent: {fileID: 1706907153}
+  _text: {fileID: 1262225558}
+--- !u!114 &1045346089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045346086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd4775c1daa5980419e819c99d1d4482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.Menu.UISkew
+  _angle: 10
+--- !u!114 &1045346090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045346086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 0.86}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 8ee84c5e661195144bdd89f935bd530b, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1045346091
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045346086}
+  m_CullTransparentMesh: 1
+--- !u!225 &1045346092
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045346086}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1060699479
 GameObject:
   m_ObjectHideFlags: 0
@@ -16611,6 +16984,30 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1065307994}
   m_Mesh: {fileID: -6643461651079510237, guid: 5034218b12f70be4ebe9115e00314d05, type: 3}
+--- !u!114 &1081512647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107700000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 2107700003}
+  _labels:
+  - {fileID: 2107700010}
+  _highlighted:
+    fill: {r: 0.09411765, g: 0.8745098, b: 0.9411765, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &1081767321
 GameObject:
   m_ObjectHideFlags: 0
@@ -22798,7 +23195,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRing
   _id: 1
-  _ramp: {fileID: 425019771}
+  _ramps:
+  - {fileID: 425019771}
   _rotor: {fileID: 57936708}
   _rim: {fileID: 57936706}
   _lamps:
@@ -24049,6 +24447,8 @@ MonoBehaviour:
   _recenterDelay: 1.2
   _recenterSmoothTime: 0.6
   _lookBackSmoothTime: 0.12
+  _landingDip: 0.18
+  _landingDipTime: 0.18
   _obstructionMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -29320,6 +29720,7 @@ GameObject:
   - component: {fileID: 1246667347}
   - component: {fileID: 1246667346}
   - component: {fileID: 1246667344}
+  - component: {fileID: 1246667350}
   m_Layer: 0
   m_Name: Leave Button
   m_TagString: Untagged
@@ -29346,7 +29747,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -29457,6 +29858,30 @@ RectTransform:
   m_AnchoredPosition: {x: 230, y: 40}
   m_SizeDelta: {x: 440, y: 84}
   m_Pivot: {x: 0.5, y: 0}
+--- !u!114 &1246667350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246667343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 1246667345}
+  _labels:
+  - {fileID: 424320305}
+  _highlighted:
+    fill: {r: 0.09411765, g: 0.8745098, b: 0.9411765, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &1247760663
 GameObject:
   m_ObjectHideFlags: 0
@@ -29714,6 +30139,143 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1258960265}
+  m_CullTransparentMesh: 1
+--- !u!1 &1262225556
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1262225557}
+  - component: {fileID: 1262225559}
+  - component: {fileID: 1262225558}
+  m_Layer: 0
+  m_Name: Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1262225557
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262225556}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1045346087}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 6, y: 0}
+  m_SizeDelta: {x: -48, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1262225558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262225556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Piloto se ha conectado
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 413fdd17c089e3941b34f6953d5cb757, type: 2}
+  m_sharedMaterial: {fileID: -8404382966356935730, guid: 413fdd17c089e3941b34f6953d5cb757, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0.95686275, g: 0.96862745, b: 0.9843137, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 26
+  m_fontSizeBase: 26
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 26
+  m_fontStyle: 2
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 1
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1262225559
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262225556}
   m_CullTransparentMesh: 1
 --- !u!1 &1267357216
 GameObject:
@@ -31474,7 +32036,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintRing
   _id: 0
-  _ramp: {fileID: 1762711519}
+  _ramps:
+  - {fileID: 1762711519}
   _rotor: {fileID: 551458566}
   _rim: {fileID: 551458567}
   _lamps:
@@ -36491,6 +37054,95 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1698970408}
+  m_CullTransparentMesh: 1
+--- !u!1 &1706907150
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1706907151}
+  - component: {fileID: 1706907154}
+  - component: {fileID: 1706907153}
+  - component: {fileID: 1706907152}
+  m_Layer: 0
+  m_Name: Accent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1706907151
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706907150}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1045346087}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 8, y: 0}
+  m_SizeDelta: {x: 9, y: -12}
+  m_Pivot: {x: 0, y: 0.5}
+--- !u!114 &1706907152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706907150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd4775c1daa5980419e819c99d1d4482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.Menu.UISkew
+  _angle: 10
+--- !u!114 &1706907153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706907150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.09411765, g: 0.8745098, b: 0.9411765, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 8ee84c5e661195144bdd89f935bd530b, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1706907154
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706907150}
   m_CullTransparentMesh: 1
 --- !u!1 &1707206889
 GameObject:
@@ -43064,18 +43716,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1828902033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1828902029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b117cfc886ef40ae9561eb3dbd981fef, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Match.ArenaLighting
 --- !u!108 &1828902030
 Light:
   m_ObjectHideFlags: 0
@@ -43086,8 +43726,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 0.8, b: 0.56, a: 1}
-  m_Intensity: 1.25
+  m_Color: {r: 1, g: 0.86, b: 0.65, a: 1}
+  m_Intensity: 1.6
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -43185,6 +43825,18 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &1828902033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828902029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b117cfc886ef40ae9561eb3dbd981fef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Match.ArenaLighting
 --- !u!1 &1831367028
 GameObject:
   m_ObjectHideFlags: 0
@@ -45865,6 +46517,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1943845015}
   m_CullTransparentMesh: 1
+--- !u!1001 &1958437418
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 969475823}
+    m_Modifications:
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7910345491254074825, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+      propertyPath: m_Name
+      value: StadiumCrowd
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+--- !u!4 &1958437419 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
+  m_PrefabInstance: {fileID: 1958437418}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1964747855
 GameObject:
   m_ObjectHideFlags: 0
@@ -45879,6 +46593,7 @@ GameObject:
   - component: {fileID: 1964747858}
   - component: {fileID: 1964747857}
   - component: {fileID: 1964747861}
+  - component: {fileID: 1964747862}
   m_Layer: 0
   m_Name: Confirm
   m_TagString: Untagged
@@ -45991,7 +46706,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 919183570}
     m_SelectOnRight: {fileID: 919183570}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -46016,6 +46731,30 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1964747862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964747855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c3e1a9f52d84b6e9a0f4d2b8e61c5a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.UI.ButtonStateColors
+  _fill: {fileID: 1964747859}
+  _labels:
+  - {fileID: 459786784}
+  _highlighted:
+    fill: {r: 0.09411765, g: 0.8745098, b: 0.9411765, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _pressed:
+    fill: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+    text: {r: 0.12156863, g: 0.13725491, b: 0.21960784, a: 1}
+  _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
+  _fadeSeconds: 0.06
+  _submitFlashSeconds: 0.12
 --- !u!1 &1974960425
 GameObject:
   m_ObjectHideFlags: 0
@@ -48677,6 +49416,7 @@ GameObject:
   - component: {fileID: 2107700004}
   - component: {fileID: 2107700005}
   - component: {fileID: 2107700006}
+  - component: {fileID: 1081512647}
   m_Layer: 0
   m_Name: Leave Match Button
   m_TagString: Untagged
@@ -48789,7 +49529,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.85, g: 0.95, b: 1, a: 1}
@@ -49440,68 +50180,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2138904963}
   m_Mesh: {fileID: 4426595456472516266, guid: 5034218b12f70be4ebe9115e00314d05, type: 3}
---- !u!1001 &1958437418
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 969475823}
-    m_Modifications:
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7910345491254074825, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-      propertyPath: m_Name
-      value: StadiumCrowd
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
---- !u!4 &1958437419 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3156862096403218375, guid: e670658790d80374cb7ff612ab9e1a12, type: 3}
-  m_PrefabInstance: {fileID: 1958437418}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

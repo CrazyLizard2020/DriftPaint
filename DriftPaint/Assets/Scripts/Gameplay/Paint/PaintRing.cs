@@ -8,7 +8,8 @@ namespace DriftPaint.Paint
     public sealed class PaintRing : MonoBehaviour
     {
         [SerializeField] int _id;
-        [SerializeField] Transform _ramp, _rotor;
+        [SerializeField] Transform[] _ramps;
+        [SerializeField] Transform _rotor;
         [SerializeField] Renderer _rim;
         [SerializeField] Renderer[] _lamps;
         [SerializeField] ParticleSystem _spray;
@@ -27,18 +28,42 @@ namespace DriftPaint.Paint
         /// <summary>Comprueba que el auto avance sobre la mitad alta de la rampa vinculada.</summary>
         public bool OnLaunchRamp(Vector3 p, Vector3 motion)
         {
-            if (_ramp == null || Vector3.Dot(motion, _ramp.forward) <= 0) return false;
-            Vector3 v = _ramp.InverseTransformPoint(p);
-            float surfaceDistance = (v.y - .5f) * _ramp.lossyScale.y;
-            return Mathf.Abs(v.x) <= .55f && v.z >= .05f && v.z <= .55f &&
-                surfaceDistance >= -.35f && surfaceDistance <= 1.6f;
+            if(_ramps == null || motion.sqrMagnitude < 0.0001f) return false;
+
+            foreach (Transform ramp in _ramps) 
+            {
+                if (ramp == null) continue;
+
+                Vector3 v = ramp.InverseTransformPoint(p);
+
+                Vector3 m = ramp.InverseTransformDirection(motion);
+
+                if(Mathf.Abs(m.z) <= 0.01f) continue;
+
+                float surfaceDistance = (v.y - .5f) * ramp.lossyScale.y;
+
+                if (Mathf.Abs(v.x) <= .55f &&
+                    Mathf.Abs(v.z) >= .05f &&
+                    Mathf.Abs(v.z) <= .55f &&
+                    surfaceDistance >= -.35f &&
+                    surfaceDistance <= 1.6f)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>Interseca el segmento de movimiento con la abertura en el sentido del salto.</summary>
         public bool Crosses(Vector3 from, Vector3 to, float aperture)
         {
+            if (aperture <= 0) return false;
+
             Vector3 a = transform.InverseTransformPoint(from), b = transform.InverseTransformPoint(to);
-            if (a.z >= 0 || b.z < 0 || aperture <= 0) return false;
+
+            if ((a.z < 0) == (b.z < 0)) return false;
+
+            float t = a.z / (a.z + b.z);
             Vector3 hit = Vector3.Lerp(a, b, -a.z / (b.z - a.z));
             return hit.x * hit.x + hit.y * hit.y < aperture * aperture;
         }
