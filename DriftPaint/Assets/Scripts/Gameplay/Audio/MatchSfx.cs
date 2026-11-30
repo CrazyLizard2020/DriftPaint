@@ -75,17 +75,26 @@ namespace DriftPaint.Audio
             if (_match == null || _library == null) return;
 
             // Un pitido por segundo en los últimos tres y uno más agudo en la largada, también en el desempate.
+            // La voz en el idioma del jugador acompaña al 3 y a la largada.
             bool counting = _match.Phase == MatchPhase.Countdown || _match.TiebreakPending;
             if (counting)
             {
                 int second = Mathf.CeilToInt(_match.CountdownRemaining);
-                if (second != _lastSecond && second >= 1 && second <= 3) Play(_library.CountdownTick, null);
+                if (second != _lastSecond && second >= 1 && second <= 3)
+                {
+                    Play(_library.CountdownTick, null);
+                    if (second == 3) Play(_library.ReadyVoice.Current, null);
+                }
                 _lastSecond = second;
                 _counting = true;
             }
             else if (_counting)
             {
-                if (_match.AllowsDriving) Play(_library.CountdownGo, null);
+                if (_match.AllowsDriving)
+                {
+                    Play(_library.CountdownGo, null);
+                    Play(_library.GoVoice.Current, null);
+                }
                 _counting = false;
                 _lastSecond = -1;
             }

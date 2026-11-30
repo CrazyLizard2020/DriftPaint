@@ -25,6 +25,9 @@ namespace DriftPaint
             Changed = null;
         }
 
+        /// <summary>Código del idioma de este cliente, como "es" o "ja". Null si Localization todavía no eligió uno.</summary>
+        public static string Code => Application.isPlaying ? LocalizationSettings.SelectedLocale?.Identifier.Code : null;
+
         /// <summary>Busca el mensaje en la tabla y conserva el texto de autor si falta la entrada.</summary>
         public static string Text(string key)
         {

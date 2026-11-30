@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 469c24fdb3bd6431b92cc1465bd9166b, type: 3}
+  m_Name: RemoteConfigDataStoreAsset
+  m_EditorClassIdentifier: Unity.RemoteConfig.Editor::Unity.RemoteConfig.Editor.RemoteConfigDataStore
+  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"63258ff9-278c-4996-b69f-7cbdeae0f56b\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"maps_enabled\",\r\n      \"type\": \"string\",\r\n     
+    \"value\": \"graffithasia,royal_drift_road\"\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
+    {\r\n      \"entityId\": \"a9bcbf07-5c31-432c-aac8-29aee7fed4c6\"\r\n    },\r\n   
+    \"rs\": {\r\n      \"key\": \"cars_enabled\",\r\n      \"type\": \"string\",\r\n     
+    \"value\": \"Car_AE86,Car_A_R7,Car_CC96,Car_Gc14,Car_RX7\"\r\n    }\r\n  },\r\n 
+    {\r\n    \"metadata\": {\r\n      \"entityId\": \"47e5f868-20ec-4965-8aa1-c6389a4e9530\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"car_stats\",\r\n      \"type\": \"json\",\r\n     
+    \"schemaId\": null,\r\n      \"value\": {}\r\n    }\r\n  }\r\n]"
+  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"63258ff9-278c-4996-b69f-7cbdeae0f56b\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"maps_enabled\",\r\n      \"type\": \"string\",\r\n     
+    \"value\": \"graffithasia,royal_drift_road\"\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
+    {\r\n      \"entityId\": \"a9bcbf07-5c31-432c-aac8-29aee7fed4c6\"\r\n    },\r\n   
+    \"rs\": {\r\n      \"key\": \"cars_enabled\",\r\n      \"type\": \"string\",\r\n     
+    \"value\": \"Car_AE86,Car_A_R7,Car_CC96,Car_Gc14,Car_RX7\"\r\n    }\r\n  },\r\n 
+    {\r\n    \"metadata\": {\r\n      \"entityId\": \"47e5f868-20ec-4965-8aa1-c6389a4e9530\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"car_stats\",\r\n      \"type\": \"json\",\r\n     
+    \"schemaId\": null,\r\n      \"value\": {}\r\n    }\r\n  }\r\n]"
+  _environments: "[\r\n  {\r\n    \"projectId\": \"13db6e6c-8f74-4a79-91e7-a314dcc25de2\",\r\n   
+    \"name\": \"dv\",\r\n    \"id\": \"8ff32290-c4e4-4b52-ad62-b233d249dab5\",\r\n   
+    \"isDefault\": false,\r\n    \"createdAt\": \"2026-11-24T13:37:20Z\",\r\n   
+    \"updatedAt\": \"2026-11-24T13:37:20Z\"\r\n  },\r\n  {\r\n    \"projectId\":
+    \"13db6e6c-8f74-4a79-91e7-a314dcc25de2\",\r\n    \"name\": \"production\",\r\n   
+    \"id\": \"02303fdc-402b-4832-b2dd-5088aac1f6d8\",\r\n    \"isDefault\": true,\r\n   
+    \"createdAt\": \"2026-11-24T13:30:18Z\",\r\n    \"updatedAt\": \"2026-11-24T13:30:18Z\"\r\n 
+    }\r\n]"

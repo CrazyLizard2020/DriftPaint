@@ -23,6 +23,10 @@ namespace DriftPaint.Audio
         [SerializeField] SfxClip _countdownTick = new SfxClip();
         [Tooltip("La largada, cuando la cuenta llega a cero.")]
         [SerializeField] SfxClip _countdownGo = new SfxClip();
+        [Tooltip("Voz en el idioma de cada jugador cuando la cuenta muestra el 3.")]
+        [SerializeField] LocalizedSfxClip _readyVoice = new LocalizedSfxClip();
+        [Tooltip("Voz en el idioma de cada jugador en la largada, junto con el ¡YA!.")]
+        [SerializeField] LocalizedSfxClip _goVoice = new LocalizedSfxClip();
 
         [Header("Aros de pintura")]
         [SerializeField] SfxClip _ringCounter = new SfxClip();
@@ -46,6 +50,8 @@ namespace DriftPaint.Audio
         public SfxClip BarrelDrop => _barrelDrop;
         public SfxClip CountdownTick => _countdownTick;
         public SfxClip CountdownGo => _countdownGo;
+        public LocalizedSfxClip ReadyVoice => _readyVoice;
+        public LocalizedSfxClip GoVoice => _goVoice;
         /// <summary>Un equipo suma una carga intermedia.</summary>
         public SfxClip RingCounter => _ringCounter;
         /// <summary>La última carga activa el aro.</summary>
@@ -58,6 +64,13 @@ namespace DriftPaint.Audio
         {
             if (!_ringCounter.HasClips && counter != null) _ringCounter = new SfxClip(new[] { counter }, 0.8f, 0f);
             if (!_ringWin.HasClips && win != null) _ringWin = new SfxClip(new[] { win }, 1f, 0f);
+        }
+
+        /// <summary>Conecta las voces de la largada conservando las del inspector.</summary>
+        public void FillStartVoices(LocalizedSfxClip ready, LocalizedSfxClip go)
+        {
+            if (!_readyVoice.HasClips && ready != null && ready.HasClips) _readyVoice = ready;
+            if (!_goVoice.HasClips && go != null && go.HasClips) _goVoice = go;
         }
 
         /// <summary>El generador de editor arma la biblioteca con este método.</summary>

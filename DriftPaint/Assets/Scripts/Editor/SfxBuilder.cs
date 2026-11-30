@@ -38,6 +38,12 @@ namespace DriftPaint.EditorTools
         /// <summary>Disparos grabados a mano. Si la carpeta tiene clips, reemplazan a los generados.</summary>
         public const string RecordedShotsFolder = Folder + "/paint_shots";
 
+        /// <summary>Voces grabadas de la largada, una por idioma: ready_es.wav, go_es.wav, ready_ja.wav...</summary>
+        public const string StartVoicesFolder = Folder + "/RaceStart";
+        const string ReadyVoicePrefix = "ready_";
+        const string GoVoicePrefix = "go_";
+        const float StartVoiceVolume = 1f;
+
         static string Wav(string name) => $"{Folder}/{name}.wav";
 
         static readonly string[] Shots = { "Shot_0", "Shot_1" };
@@ -59,6 +65,8 @@ namespace DriftPaint.EditorTools
             var library = AssetDatabase.LoadAssetAtPath<SfxLibrarySO>(ScriptableObjectPaths.SfxLibrary);
             if (library == null || !library.Shot.HasClips || !library.RingCounter.HasClips ||
                 !library.RingWin.HasClips || library.GeneratorVersion < Version) return true;
+            if (!library.ReadyVoice.HasClips && StartVoice(ReadyVoicePrefix).HasClips) return true;
+            if (!library.GoVoice.HasClips && StartVoice(GoVoicePrefix).HasClips) return true;
             foreach (CarPrefabBuilder.CarModelSpec spec in CarPrefabBuilder.Models)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{CarPrefabBuilder.PrefabFolder}/Car_{spec.Name}.prefab");
@@ -139,6 +147,11 @@ namespace DriftPaint.EditorTools
                 library.FillRingClips(Load("ring/ring_counter_acquired"), Load("ring/ring_win"));
                 EditorUtility.SetDirty(library);
             }
+            if (!library.ReadyVoice.HasClips || !library.GoVoice.HasClips)
+            {
+                library.FillStartVoices(StartVoice(ReadyVoicePrefix), StartVoice(GoVoicePrefix));
+                EditorUtility.SetDirty(library);
+            }
             if (library.Shot.HasClips) return library;
 
             AudioClip[] recorded = RecordedShots();
@@ -176,6 +189,23 @@ namespace DriftPaint.EditorTools
                 .Select(AssetDatabase.LoadAssetAtPath<AudioClip>)
                 .Where(clip => clip != null)
                 .ToArray();
+        }
+
+        /// <summary>
+        /// Una voz de la largada con una versión por cada clip de <see cref="StartVoicesFolder"/> que empieza
+        /// con el prefijo. El idioma sale del final del nombre: ready_ja.wav suena en japonés.
+        /// </summary>
+        static LocalizedSfxClip StartVoice(string prefix)
+        {
+            if (!AssetDatabase.IsValidFolder(StartVoicesFolder)) return new LocalizedSfxClip();
+            return new LocalizedSfxClip(AssetDatabase.FindAssets("t:AudioClip", new[] { StartVoicesFolder })
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(path => Path.GetFileNameWithoutExtension(path).StartsWith(prefix, StringComparison.Ordinal))
+                .OrderBy(path => path, StringComparer.Ordinal)
+                .Select(path => new LocalizedSfxClip.Entry(
+                    Path.GetFileNameWithoutExtension(path).Substring(prefix.Length),
+                    new SfxClip(new[] { AssetDatabase.LoadAssetAtPath<AudioClip>(path) }, StartVoiceVolume, 0f)))
+                .ToArray());
         }
 
         /// <summary>
