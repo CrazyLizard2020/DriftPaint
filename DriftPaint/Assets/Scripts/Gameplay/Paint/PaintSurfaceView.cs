@@ -42,8 +42,8 @@ namespace DriftPaint.Paint
             var block = new MaterialPropertyBlock();
             var meshRenderer = GetComponent<MeshRenderer>();
             meshRenderer.GetPropertyBlock(block);
-            block.SetTexture(BaseMapId, _texture);
-            block.SetTexture(MainTexId, _texture);
+            block.SetTexture(BaseMapId, _texture); // nombre de la textura principal en los shaders de URP.
+            block.SetTexture(MainTexId, _texture); // nombre de la textura principal en los shaders viejos de Unity (Built-in) y en algunos shaders genéricos. El shader de la pintura no lo usa.
             meshRenderer.SetPropertyBlock(block);
             if (_ramps != null)
                 foreach (var ramp in _ramps)
