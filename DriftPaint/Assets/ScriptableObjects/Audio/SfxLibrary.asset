@@ -68,7 +68,7 @@ MonoBehaviour:
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
-    _volume: 1
+    _volume: 1.2
   _goVoice:
     _clip:
       m_TableReference:
@@ -78,7 +78,7 @@ MonoBehaviour:
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
-    _volume: 1
+    _volume: 1.2
   _ringCounter:
     _clips:
     - {fileID: 8300000, guid: 0da6e4696292a9245a29d968d0e71b23, type: 3}
