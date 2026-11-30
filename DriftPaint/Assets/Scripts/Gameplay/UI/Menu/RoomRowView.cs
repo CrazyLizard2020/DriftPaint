@@ -19,11 +19,20 @@ namespace DriftPaint.UI.Menu
 
         string _roomId;
         Action<string> _onJoin;
+        bool _playing, _full, _rejoin;
 
         void Awake()
         {
             if (_joinButton != null) _joinButton.onClick.AddListener(() => _onJoin?.Invoke(_roomId));
         }
+
+        // La reserva vence a los 30 s aunque la lista no cambie: el botón vuelve a «EN JUEGO» solo.
+        void Update()
+        {
+            if (_roomId != null && _rejoin != HasMatchSeat()) RefreshButton();
+        }
+
+        bool HasMatchSeat() => NetworkServices.Mediator?.HasMatchSeat(_roomId) == true;
 
         /// <summary>La altura y el color indican la calidad de la conexión local al servidor de la sala.</summary>
         public void SetPing(int ping)
@@ -45,11 +54,19 @@ namespace DriftPaint.UI.Menu
             if (_playersText != null) _playersText.text = $"{room.PlayerCount} / {room.MaxPlayers}";
             SetPing(ping);
 
-            bool playing = !room.IsOpen || !room.Phase.IsBetweenMatches();
-            bool full = room.IsFull && NetworkServices.Mediator?.HasLobbySeat(room.Id) != true;
-            bool canJoin = !playing && !full;
+            _playing = !room.IsOpen || !room.Phase.IsBetweenMatches();
+            _full = room.IsFull && NetworkServices.Mediator?.HasLobbySeat(room.Id) != true;
+            RefreshButton();
+        }
+
+        /// <summary>Una partida en curso donde el jugador tiene el lugar reservado se puede retomar.</summary>
+        void RefreshButton()
+        {
+            _rejoin = _playing && HasMatchSeat();
+            bool canJoin = _rejoin || (!_playing && !_full);
             if (_joinButton != null) _joinButton.interactable = canJoin;
-            if (_joinLabel != null) _joinLabel.text = GameLanguage.Text(playing ? "EN JUEGO" : full ? "LLENA" : "UNIRSE");
+            if (_joinLabel != null)
+                _joinLabel.text = GameLanguage.Text(_rejoin ? "RECONECTARSE" : _playing ? "EN JUEGO" : _full ? "LLENA" : "UNIRSE");
         }
     }
 }

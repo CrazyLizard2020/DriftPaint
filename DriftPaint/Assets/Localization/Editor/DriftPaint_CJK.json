@@ -19,6 +19,7 @@
   {"key": "PINTURA", "en": "PAINT", "ja": "ペイント", "zh": "涂色"},
   {"key": "UNIRSE", "en": "JOIN", "ja": "参加", "zh": "加入"},
   {"key": "EN JUEGO", "en": "IN GAME", "ja": "試合中", "zh": "游戏中"},
+  {"key": "RECONECTARSE", "en": "RECONNECT", "ja": "再接続", "zh": "重新连接"},
   {"key": "LLENA", "en": "FULL", "ja": "満員", "zh": "已满"},
   {"key": "VOLVER", "en": "BACK", "ja": "戻る", "zh": "返回"},
   {"key": "ACTUALIZAR", "en": "REFRESH", "ja": "更新", "zh": "刷新"},

@@ -212,6 +212,51 @@ namespace DriftPaint.Tests
             Assert.IsFalse(manager.HasLobbySeat("TEST"));
         }
 
+        [Test]
+        public void DesdeLaListaDeSalasUnirseALaPartidaReservadaPideElMismoActor()
+        {
+            var originalRoom = new LobbyTransport();
+            var original = new NetworkManager(originalRoom);
+            originalRoom.Join();
+            originalRoom.DeliverPhase(MatchPhase.Playing);
+            original.OnApplicationClosing();
+
+            var room = new LobbyTransport();
+            var manager = new NetworkManager(room);
+            room.ShowLobby();
+            Assert.AreEqual(ConnectionState.InLobby, manager.State);
+            Assert.IsTrue(manager.HasMatchSeat("TEST"));
+            Assert.IsFalse(manager.HasLobbySeat("TEST"));
+            Assert.IsFalse(manager.HasMatchSeat("OTRA"));
+
+            Assert.IsTrue(manager.JoinRoom("TEST"));
+            Assert.AreEqual(new[] { "rejoin TEST" }, room.JoinAttempts);
+            Assert.AreEqual(ConnectionState.JoiningRoom, manager.State);
+        }
+
+        [Test]
+        public void SiLaPartidaReservadaYaNoLoAceptaVuelveALaListaSinEntrarComoNuevo()
+        {
+            var originalRoom = new LobbyTransport();
+            var original = new NetworkManager(originalRoom);
+            originalRoom.Join();
+            originalRoom.DeliverPhase(MatchPhase.Playing);
+            original.OnApplicationClosing();
+
+            var room = new LobbyTransport();
+            var manager = new NetworkManager(room);
+            var errors = new List<string>();
+            manager.ErrorRaised += errors.Add;
+            room.ShowLobby();
+            manager.JoinRoom("TEST");
+            room.RejectJoin(JoinFailure.NoReservedSeat);
+
+            Assert.AreEqual(new[] { "rejoin TEST" }, room.JoinAttempts);
+            Assert.AreEqual(ConnectionState.InLobby, manager.State);
+            Assert.IsFalse(manager.HasMatchSeat("TEST"));
+            Assert.AreEqual(1, errors.Count);
+        }
+
         // Las propiedades y los callbacks entran por el mismo contrato que implementa Photon.
         sealed class LobbyTransport : INetworkProvider
         {

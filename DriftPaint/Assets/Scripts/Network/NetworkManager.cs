@@ -140,6 +140,7 @@ namespace DriftPaint.Networking
         /// <summary>La sala decide al recibir el pedido si todavía conserva al actor.</summary>
         public bool CanRejoinLastMatch => _state == ConnectionState.Disconnected && HasReservation && !_reservation.InLobby;
         public bool HasLobbySeat(string roomId) => HasReservation && _reservation.InLobby && _reservation.Room == roomId;
+        public bool HasMatchSeat(string roomId) => HasReservation && !_reservation.InLobby && _reservation.Room == roomId;
         bool HasReservation => _reservation != null && Time.realtimeSinceStartup < _reservationDeadline;
         /// <summary>La escena que se abre debe esperar el auto que repone la caché de la sala.</summary>
         public bool ReturningFromMenu { get; private set; }
@@ -296,6 +297,7 @@ namespace DriftPaint.Networking
             // Sin esto, el equipo y el puntaje de la sala anterior llegan a la nueva y el Master no reparte.
             _provider.ClearLocalPlayerProperties(PlayerKeys.RoomScoped);
             string room = roomId.Trim().ToUpperInvariant();
+            if (HasMatchSeat(room)) return RejoinReservedMatch(room);
             bool reclaim = HasLobbySeat(room);
             if (!(reclaim ? _provider.RejoinRoom(room) : _provider.JoinRoom(room))) return false;
             _reservedCarPose = null;
@@ -326,6 +328,21 @@ namespace DriftPaint.Networking
             _disconnectAfterLeave = true;
             if (_provider.LeaveRoom(reserve)) SetState(ConnectionState.LeavingRoom);
             else Disconnect();
+        }
+
+        /// <summary>
+        /// Desde la lista de salas: pide el mismo actor en la partida reservada. Sigue el mismo camino que
+        /// <see cref="RejoinLastMatch"/>, pero sin reconectar porque el cliente ya está en el lobby.
+        /// </summary>
+        bool RejoinReservedMatch(string room)
+        {
+            if (!_provider.RejoinRoom(room)) return false;
+            _manualRejoin = true;
+            _joinRetryRoom = null;
+            _recoveringLobbySeat = false;
+            _fullRoomError = null;
+            SetState(ConnectionState.JoiningRoom);
+            return true;
         }
 
         /// <summary>Recupera el mismo actor después de una conexión nueva desde el menú.</summary>
