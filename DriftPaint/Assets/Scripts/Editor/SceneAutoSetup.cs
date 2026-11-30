@@ -81,6 +81,10 @@ namespace DriftPaint.EditorTools
             new Step(MenuSceneBuilder.ScenePath, "colores de los botones", ButtonColorsBuilder.Pending, ButtonColorsBuilder.Install),
             new Step(MatchSceneBuilder.ScenePath, "colores de los botones", ButtonColorsBuilder.Pending, ButtonColorsBuilder.Install),
             new Step(RoyalDriftRoadMap.ScenePath, "colores de los botones", ButtonColorsBuilder.Pending, ButtonColorsBuilder.Install),
+            new Step(MenuSceneBuilder.ScenePath, "sonido de los botones", ButtonSfxBuilder.Pending, ButtonSfxBuilder.Install),
+            new Step(MatchSceneBuilder.ScenePath, "sonido de los botones", ButtonSfxBuilder.Pending, ButtonSfxBuilder.Install),
+            new Step(RoyalDriftRoadMap.ScenePath, "sonido de los botones", ButtonSfxBuilder.Pending, ButtonSfxBuilder.Install),
+            new Step(MenuSceneBuilder.ScenePath, "sonido de arranque de la partida en el lobby", ButtonSfxBuilder.MenuPending, ButtonSfxBuilder.InstallMenu),
         };
 
         /// <summary>Recursos compartidos (prefabs, mallas generadas) que el código espera en una versión dada.</summary>
@@ -110,6 +114,7 @@ namespace DriftPaint.EditorTools
             new AssetStep("dirección de arte: contorno, materiales entintados y postproceso", ArtDirectionBuilder.Outdated, ArtDirectionBuilder.Apply),
             new AssetStep("pantallas de carga y miniaturas de los mapas", LoadingScreenBuilder.Outdated, LoadingScreenBuilder.Apply),
             new AssetStep("colores de los botones en los prefabs", ButtonColorsBuilder.PrefabsOutdated, ButtonColorsBuilder.UpdatePrefabs),
+            new AssetStep("sonido de los botones en los prefabs", ButtonSfxBuilder.PrefabsOutdated, ButtonSfxBuilder.UpdatePrefabs),
         };
 
         static SceneAutoSetup()

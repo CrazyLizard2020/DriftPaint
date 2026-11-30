@@ -32,6 +32,12 @@ namespace DriftPaint.Audio
         [SerializeField] SfxClip _ringCounter = new SfxClip();
         [SerializeField] SfxClip _ringWin = new SfxClip();
 
+        [Header("Interfaz")]
+        [Tooltip("Suena al apretar cualquier botón que tenga el componente ButtonSfx.")]
+        [SerializeField] SfxClip _buttonPress = new SfxClip();
+        [Tooltip("Suena en todos los jugadores cuando el host empieza la partida y el lobby pasa a la pantalla de carga.")]
+        [SerializeField] SfxClip _matchStart = new SfxClip();
+
         [Header("Distancia")]
         [Tooltip("Hasta esta distancia (m) los efectos se oyen a volumen pleno.")]
         [SerializeField, Min(0.5f)] float _minDistance = 8f;
@@ -56,6 +62,10 @@ namespace DriftPaint.Audio
         public SfxClip RingCounter => _ringCounter;
         /// <summary>La última carga activa el aro.</summary>
         public SfxClip RingWin => _ringWin;
+        /// <summary>Click de un botón de la interfaz.</summary>
+        public SfxClip ButtonPress => _buttonPress;
+        /// <summary>El lobby pasa a la pantalla de carga porque el host empezó la partida.</summary>
+        public SfxClip MatchStart => _matchStart;
         public float MinDistance => _minDistance;
         public float MaxDistance => Mathf.Max(_maxDistance, _minDistance + 1f);
 

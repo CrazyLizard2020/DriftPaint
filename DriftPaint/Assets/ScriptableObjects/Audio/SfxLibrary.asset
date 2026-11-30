@@ -93,6 +93,20 @@ MonoBehaviour:
     _volume: 1
     _volumeVariation: 0
     _pitchVariation: 0
+  _buttonPress:
+    _clips:
+    - {fileID: 8300000, guid: 3b3998ad054d95c4e904dc9b14b7ea84, type: 3}
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.03
+  _matchStart:
+    _clips:
+    - {fileID: 8300000, guid: 45be1406b33ba274c9190443a5576f9f, type: 3}
+    _selection: 1
+    _volume: 1
+    _volumeVariation: 0
+    _pitchVariation: 0
   _minDistance: 8
   _maxDistance: 140
   _generatorVersion: 3
