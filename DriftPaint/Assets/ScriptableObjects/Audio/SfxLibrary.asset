@@ -95,7 +95,7 @@ MonoBehaviour:
     _pitchVariation: 0
   _buttonPress:
     _clips:
-    - {fileID: 8300000, guid: 3b3998ad054d95c4e904dc9b14b7ea84, type: 3}
+    - {fileID: 8300000, guid: 12fbfce65a7eea5429c984ab5a6a44b1, type: 3}
     _selection: 1
     _volume: 0.8
     _volumeVariation: 0

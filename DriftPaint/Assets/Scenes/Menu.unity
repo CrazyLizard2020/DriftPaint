@@ -888,6 +888,7 @@ GameObject:
   - component: {fileID: 35978514}
   - component: {fileID: 35978513}
   - component: {fileID: 35978517}
+  - component: {fileID: 35978518}
   m_Layer: 0
   m_Name: Edit Button
   m_TagString: Untagged
@@ -1034,6 +1035,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &35978518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35978511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &39357728
 GameObject:
   m_ObjectHideFlags: 0
@@ -1048,6 +1068,7 @@ GameObject:
   - component: {fileID: 39357731}
   - component: {fileID: 39357730}
   - component: {fileID: 39357734}
+  - component: {fileID: 39357735}
   m_Layer: 0
   m_Name: Map Previous
   m_TagString: Untagged
@@ -1194,6 +1215,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &39357735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39357728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &41086516
 GameObject:
   m_ObjectHideFlags: 0
@@ -6453,6 +6493,7 @@ GameObject:
   - component: {fileID: 272583799}
   - component: {fileID: 272583798}
   - component: {fileID: 272583802}
+  - component: {fileID: 272583803}
   m_Layer: 0
   m_Name: Map Next
   m_TagString: Untagged
@@ -6599,6 +6640,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &272583803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272583796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &273700950
 GameObject:
   m_ObjectHideFlags: 0
@@ -8730,6 +8790,7 @@ GameObject:
   - component: {fileID: 364969058}
   - component: {fileID: 364969062}
   - component: {fileID: 364969063}
+  - component: {fileID: 364969064}
   m_Layer: 0
   m_Name: Confirm Button
   m_TagString: Untagged
@@ -8892,6 +8953,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &364969064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364969056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &367160582
 GameObject:
   m_ObjectHideFlags: 0
@@ -8983,6 +9063,7 @@ GameObject:
   - component: {fileID: 367784885}
   - component: {fileID: 367784889}
   - component: {fileID: 367784890}
+  - component: {fileID: 367784891}
   m_Layer: 0
   m_Name: Restore Defaults
   m_TagString: Untagged
@@ -9145,6 +9226,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &367784891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367784883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &379176843
 GameObject:
   m_ObjectHideFlags: 0
@@ -10177,6 +10277,7 @@ GameObject:
   - component: {fileID: 463241880}
   - component: {fileID: 463241879}
   - component: {fileID: 463241883}
+  - component: {fileID: 463241884}
   m_Layer: 0
   m_Name: Windowed
   m_TagString: Untagged
@@ -10323,6 +10424,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &463241884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463241877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &464633362
 GameObject:
   m_ObjectHideFlags: 0
@@ -11979,6 +12099,7 @@ GameObject:
   - component: {fileID: 516688377}
   - component: {fileID: 516688380}
   - component: {fileID: 516688381}
+  - component: {fileID: 516688382}
   m_Layer: 0
   m_Name: Duration Minus
   m_TagString: Untagged
@@ -12125,6 +12246,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &516688382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 516688375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &519736434
 GameObject:
   m_ObjectHideFlags: 0
@@ -14032,6 +14172,7 @@ GameObject:
   - component: {fileID: 607922734}
   - component: {fileID: 607922733}
   - component: {fileID: 607922738}
+  - component: {fileID: 607922739}
   m_Layer: 0
   m_Name: Refresh Button
   m_TagString: Untagged
@@ -14194,6 +14335,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &607922739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607922731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &612745752
 GameObject:
   m_ObjectHideFlags: 0
@@ -14438,6 +14598,7 @@ GameObject:
   - component: {fileID: 619587579}
   - component: {fileID: 619587582}
   - component: {fileID: 619587583}
+  - component: {fileID: 619587584}
   m_Layer: 0
   m_Name: Cancel
   m_TagString: Untagged
@@ -14584,6 +14745,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &619587584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619587577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &623442138
 GameObject:
   m_ObjectHideFlags: 0
@@ -15528,6 +15708,7 @@ GameObject:
   - component: {fileID: 651646585}
   - component: {fileID: 651646588}
   - component: {fileID: 651646589}
+  - component: {fileID: 651646590}
   m_Layer: 0
   m_Name: Close Button
   m_TagString: Untagged
@@ -15674,6 +15855,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &651646590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 651646583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &656650665
 GameObject:
   m_ObjectHideFlags: 0
@@ -16126,6 +16326,7 @@ GameObject:
   - component: {fileID: 682933120}
   - component: {fileID: 682933119}
   - component: {fileID: 682933123}
+  - component: {fileID: 682933124}
   m_Layer: 0
   m_Name: Previous Page
   m_TagString: Untagged
@@ -16272,6 +16473,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &682933124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682933117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &690343848
 GameObject:
   m_ObjectHideFlags: 0
@@ -16286,6 +16506,7 @@ GameObject:
   - component: {fileID: 690343851}
   - component: {fileID: 690343850}
   - component: {fileID: 690343854}
+  - component: {fileID: 690343855}
   m_Layer: 0
   m_Name: Join Button
   m_TagString: Untagged
@@ -16432,6 +16653,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &690343855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 690343848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &701411956
 GameObject:
   m_ObjectHideFlags: 0
@@ -17004,6 +17244,7 @@ GameObject:
   - component: {fileID: 726558981}
   - component: {fileID: 726558980}
   - component: {fileID: 726558984}
+  - component: {fileID: 726558985}
   m_Layer: 0
   m_Name: Duration Minus
   m_TagString: Untagged
@@ -17150,6 +17391,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &726558985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726558978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &732615666
 GameObject:
   m_ObjectHideFlags: 0
@@ -18236,6 +18496,7 @@ GameObject:
   - component: {fileID: 789618048}
   - component: {fileID: 789618046}
   - component: {fileID: 789618051}
+  - component: {fileID: 789618052}
   m_Layer: 0
   m_Name: Copy Button
   m_TagString: Untagged
@@ -18382,6 +18643,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &789618052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789618045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &798856454
 GameObject:
   m_ObjectHideFlags: 0
@@ -18846,6 +19126,7 @@ MonoBehaviour:
   _errorRoot: {fileID: 519736434}
   _errorText: {fileID: 301384380}
   _errorCloseButton: {fileID: 2125624629}
+  _uiSfx: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
 --- !u!114 &822004799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20107,6 +20388,7 @@ GameObject:
   - component: {fileID: 923017665}
   - component: {fileID: 923017664}
   - component: {fileID: 923017668}
+  - component: {fileID: 923017669}
   m_Layer: 0
   m_Name: Duration Plus
   m_TagString: Untagged
@@ -20253,6 +20535,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &923017669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923017662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &923056887
 GameObject:
   m_ObjectHideFlags: 0
@@ -20361,6 +20662,7 @@ GameObject:
   - component: {fileID: 938782813}
   - component: {fileID: 938782812}
   - component: {fileID: 938782815}
+  - component: {fileID: 938782816}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -20492,6 +20794,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &938782816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938782810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &939598694
 GameObject:
   m_ObjectHideFlags: 0
@@ -20507,6 +20828,7 @@ GameObject:
   - component: {fileID: 939598697}
   - component: {fileID: 939598695}
   - component: {fileID: 939598701}
+  - component: {fileID: 939598702}
   m_Layer: 0
   m_Name: Change Car Button
   m_TagString: Untagged
@@ -20670,6 +20992,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &939598702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 939598694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &950405561
 GameObject:
   m_ObjectHideFlags: 0
@@ -21459,6 +21800,7 @@ GameObject:
   - component: {fileID: 960671604}
   - component: {fileID: 960671603}
   - component: {fileID: 960671607}
+  - component: {fileID: 960671608}
   m_Layer: 0
   m_Name: Next Page
   m_TagString: Untagged
@@ -21605,6 +21947,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &960671608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960671601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &967289149
 GameObject:
   m_ObjectHideFlags: 0
@@ -22100,6 +22461,7 @@ GameObject:
   - component: {fileID: 978284556}
   - component: {fileID: 978284555}
   - component: {fileID: 978284560}
+  - component: {fileID: 978284561}
   m_Layer: 0
   m_Name: Cancel Button
   m_TagString: Untagged
@@ -22261,6 +22623,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &978284561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978284553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &979639687
 GameObject:
   m_ObjectHideFlags: 0
@@ -22979,6 +23360,7 @@ GameObject:
   - component: {fileID: 1004837741}
   - component: {fileID: 1004837746}
   - component: {fileID: 1004837747}
+  - component: {fileID: 1004837748}
   m_Layer: 0
   m_Name: Confirm Button
   m_TagString: Untagged
@@ -23142,6 +23524,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1004837748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1004837740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1007496082
 GameObject:
   m_ObjectHideFlags: 0
@@ -23757,6 +24158,7 @@ GameObject:
   - component: {fileID: 1078418833}
   - component: {fileID: 1078418837}
   - component: {fileID: 1078418838}
+  - component: {fileID: 1078418839}
   m_Layer: 0
   m_Name: Rooms Button
   m_TagString: Untagged
@@ -23919,6 +24321,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1078418839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078418831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!114 &1081512647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25362,6 +25783,7 @@ GameObject:
   - component: {fileID: 1168698505}
   - component: {fileID: 1168698503}
   - component: {fileID: 1168698509}
+  - component: {fileID: 1168698510}
   m_Layer: 0
   m_Name: Switch Team Button
   m_TagString: Untagged
@@ -25525,6 +25947,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1168698510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168698502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1169485780
 GameObject:
   m_ObjectHideFlags: 0
@@ -27127,6 +27568,7 @@ GameObject:
   - component: {fileID: 1218454535}
   - component: {fileID: 1218454534}
   - component: {fileID: 1218454538}
+  - component: {fileID: 1218454539}
   m_Layer: 0
   m_Name: Fullscreen
   m_TagString: Untagged
@@ -27273,6 +27715,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1218454539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218454532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1220529174
 GameObject:
   m_ObjectHideFlags: 0
@@ -31777,6 +32238,7 @@ GameObject:
   - component: {fileID: 1522881765}
   - component: {fileID: 1522881764}
   - component: {fileID: 1522881768}
+  - component: {fileID: 1522881769}
   m_Layer: 0
   m_Name: Edit Button
   m_TagString: Untagged
@@ -31923,6 +32385,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1522881769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1522881762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1525425651
 GameObject:
   m_ObjectHideFlags: 0
@@ -32116,6 +32597,7 @@ GameObject:
   - component: {fileID: 1532577853}
   - component: {fileID: 1532577857}
   - component: {fileID: 1532577858}
+  - component: {fileID: 1532577859}
   m_Layer: 0
   m_Name: Cancel Button
   m_TagString: Untagged
@@ -32277,6 +32759,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1532577859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532577851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1537490517
 GameObject:
   m_ObjectHideFlags: 0
@@ -33064,6 +33565,7 @@ GameObject:
   - component: {fileID: 1571236907}
   - component: {fileID: 1571236906}
   - component: {fileID: 1571236911}
+  - component: {fileID: 1571236912}
   m_Layer: 0
   m_Name: Back Button
   m_TagString: Untagged
@@ -33226,6 +33728,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1571236912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571236904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1577055684
 GameObject:
   m_ObjectHideFlags: 0
@@ -33514,6 +34035,7 @@ GameObject:
   - component: {fileID: 1601117685}
   - component: {fileID: 1601117683}
   - component: {fileID: 1601117688}
+  - component: {fileID: 1601117689}
   m_Layer: 0
   m_Name: Duration Plus
   m_TagString: Untagged
@@ -33660,6 +34182,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1601117689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1601117682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1606148943
 GameObject:
   m_ObjectHideFlags: 0
@@ -37015,6 +37556,7 @@ GameObject:
   - component: {fileID: 1730027764}
   - component: {fileID: 1730027763}
   - component: {fileID: 1730027767}
+  - component: {fileID: 1730027768}
   m_Layer: 0
   m_Name: Create Button
   m_TagString: Untagged
@@ -37161,6 +37703,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1730027768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730027761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1738856847
 GameObject:
   m_ObjectHideFlags: 0
@@ -38398,6 +38959,7 @@ GameObject:
   - component: {fileID: 1805222623}
   - component: {fileID: 1805222624}
   - component: {fileID: 1805222625}
+  - component: {fileID: 1805222626}
   m_Layer: 0
   m_Name: Start Button
   m_TagString: Untagged
@@ -38561,6 +39123,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1805222626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1805222618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1814455084
 GameObject:
   m_ObjectHideFlags: 0
@@ -38916,6 +39497,7 @@ GameObject:
   - component: {fileID: 1838500085}
   - component: {fileID: 1838500083}
   - component: {fileID: 1838500089}
+  - component: {fileID: 1838500090}
   m_Layer: 0
   m_Name: Back Button
   m_TagString: Untagged
@@ -39078,6 +39660,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1838500090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1838500082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1842057763
 GameObject:
   m_ObjectHideFlags: 0
@@ -39467,6 +40068,7 @@ GameObject:
   - component: {fileID: 1872145116}
   - component: {fileID: 1872145114}
   - component: {fileID: 1872145120}
+  - component: {fileID: 1872145121}
   m_Layer: 0
   m_Name: Options Button
   m_TagString: Untagged
@@ -39628,6 +40230,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1872145121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872145113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1873117139
 GameObject:
   m_ObjectHideFlags: 0
@@ -40034,6 +40655,7 @@ GameObject:
   - component: {fileID: 1897664595}
   - component: {fileID: 1897664593}
   - component: {fileID: 1897664598}
+  - component: {fileID: 1897664599}
   m_Layer: 0
   m_Name: Close Button
   m_TagString: Untagged
@@ -40180,6 +40802,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &1897664599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1897664592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &1909899158
 GameObject:
   m_ObjectHideFlags: 0
@@ -42839,6 +43480,7 @@ GameObject:
   - component: {fileID: 2046616060}
   - component: {fileID: 2046616064}
   - component: {fileID: 2046616065}
+  - component: {fileID: 2046616066}
   m_Layer: 0
   m_Name: Confirm
   m_TagString: Untagged
@@ -43000,6 +43642,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &2046616066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046616058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &2048635032
 GameObject:
   m_ObjectHideFlags: 0
@@ -43392,6 +44053,7 @@ GameObject:
   - component: {fileID: 2056371639}
   - component: {fileID: 2056371638}
   - component: {fileID: 2056371643}
+  - component: {fileID: 2056371644}
   m_Layer: 0
   m_Name: Quit Button
   m_TagString: Untagged
@@ -43553,6 +44215,44 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &2056371644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056371636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
+--- !u!114 &2056825157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107700000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &2067341529
 GameObject:
   m_ObjectHideFlags: 0
@@ -43567,6 +44267,7 @@ GameObject:
   - component: {fileID: 2067341532}
   - component: {fileID: 2067341530}
   - component: {fileID: 2067341535}
+  - component: {fileID: 2067341536}
   m_Layer: 0
   m_Name: Send Button
   m_TagString: Untagged
@@ -43713,6 +44414,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &2067341536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067341529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &2068377974
 GameObject:
   m_ObjectHideFlags: 0
@@ -44607,6 +45327,7 @@ GameObject:
   - component: {fileID: 2107700005}
   - component: {fileID: 2107700006}
   - component: {fileID: 1081512647}
+  - component: {fileID: 2056825157}
   m_Layer: 0
   m_Name: Rejoin Button
   m_TagString: Untagged
@@ -45022,6 +45743,7 @@ GameObject:
   - component: {fileID: 2125624631}
   - component: {fileID: 2125624629}
   - component: {fileID: 2125624634}
+  - component: {fileID: 2125624635}
   m_Layer: 0
   m_Name: Close Button
   m_TagString: Untagged
@@ -45168,6 +45890,25 @@ MonoBehaviour:
   _disabledTint: {r: 0.55, g: 0.55, b: 0.6, a: 0.7}
   _fadeSeconds: 0.06
   _submitFlashSeconds: 0.12
+--- !u!114 &2125624635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125624628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756fc17fdb804c5b8fac6ffe0946acf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Audio.ButtonSfx
+  _library: {fileID: 11400000, guid: 97f4dbee613c817449e9fb8142735de4, type: 2}
+  _override:
+    _clips: []
+    _selection: 1
+    _volume: 0.8
+    _volumeVariation: 0
+    _pitchVariation: 0.05
 --- !u!1 &2131280121
 GameObject:
   m_ObjectHideFlags: 0
