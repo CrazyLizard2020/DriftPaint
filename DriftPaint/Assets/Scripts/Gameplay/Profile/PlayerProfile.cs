@@ -1,38 +1,33 @@
 using System.Text;
+using DriftPaint.Save;
 using UnityEngine;
 
 namespace DriftPaint.Profile
 {
     /// <summary>
-    /// Identidad y nickname locales del jugador.
+    /// Identidad y nickname locales del jugador, guardados en <see cref="SaveSystem"/>.
     /// </summary>
     public static class PlayerProfile
     {
         public const int MaxNicknameLength = 16;
-        const string NicknameKey = "driftpaint.nickname";
 
         /// <summary>Identidad de red estable aunque cambie el nickname. Cada copia del juego tiene su propio perfil.</summary>
         public static string LoadNetworkId()
         {
-            string key = "driftpaint.networkId." + Hash128.Compute(Application.dataPath);
-            string id = PlayerPrefs.GetString(key, "");
-            if (!string.IsNullOrEmpty(id)) return id;
+            SaveData data = SaveSystem.Data;
+            if (!string.IsNullOrEmpty(data.NetworkId)) return data.NetworkId;
 
-            id = System.Guid.NewGuid().ToString("N");
-            PlayerPrefs.SetString(key, id);
-            PlayerPrefs.Save();
-            return id;
+            data.NetworkId = System.Guid.NewGuid().ToString("N");
+            SaveSystem.Save();
+            return data.NetworkId;
         }
 
         public static string LoadNickname()
         {
-            string saved = Sanitize(PlayerPrefs.GetString(NicknameKey, ""));
+            string saved = Sanitize(SaveSystem.Data.Nickname);
             if (saved.Length > 0) return saved;
 
-            string generated = "Piloto" + Random.Range(1000, 10000);
-            PlayerPrefs.SetString(NicknameKey, generated);
-            PlayerPrefs.Save();
-            return generated;
+            return SaveNickname("Piloto" + Random.Range(1000, 10000));
         }
 
         /// <summary>Guarda el nickname limpio y lo devuelve. Si queda vacío, conserva el anterior.</summary>
@@ -41,8 +36,8 @@ namespace DriftPaint.Profile
             string clean = Sanitize(nickname);
             if (clean.Length == 0) return LoadNickname();
 
-            PlayerPrefs.SetString(NicknameKey, clean);
-            PlayerPrefs.Save();
+            SaveSystem.Data.Nickname = clean;
+            SaveSystem.Save();
             return clean;
         }
 

@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using DriftPaint.Net;
 using DriftPaint.Networking;
-using DriftPaint.Profile;
+using DriftPaint.Save;
 using DriftPaint.Teams;
 using DriftPaint.UI.Menu;
 using NUnit.Framework;
@@ -18,21 +19,21 @@ namespace DriftPaint.Tests
 {
     public class LobbyReadyTests
     {
-        string reservationKey, savedReservation;
+        string savePath;
 
+        // Cada prueba usa un guardado propio, vacío, para no tocar la reserva ni el perfil del editor.
         [SetUp]
-        public void SaveReservation()
+        public void UseTemporarySave()
         {
-            reservationKey = "driftpaint.reservation." + PlayerProfile.LoadNetworkId();
-            savedReservation = PlayerPrefs.HasKey(reservationKey) ? PlayerPrefs.GetString(reservationKey) : null;
+            savePath = SaveSystem.FilePath;
+            SaveSystem.FilePath = Path.Combine(Path.GetTempPath(), $"driftpaint_test_{Guid.NewGuid():N}.sav");
         }
 
         [TearDown]
-        public void RestoreReservation()
+        public void RestoreSave()
         {
-            if (savedReservation == null) PlayerPrefs.DeleteKey(reservationKey);
-            else PlayerPrefs.SetString(reservationKey, savedReservation);
-            PlayerPrefs.Save();
+            SaveSystem.Delete();
+            SaveSystem.FilePath = savePath;
         }
 
         [Test]
@@ -162,7 +163,6 @@ namespace DriftPaint.Tests
         [TestCase(JoinFailure.Full)]
         public void UnirseRecuperaUnActorInactivoAunqueElEditorHayaPerdidoLaReservaLocal(JoinFailure firstFailure)
         {
-            PlayerPrefs.DeleteKey(reservationKey);
             var room = new LobbyTransport();
             var manager = new NetworkManager(room);
             var errors = new List<string>();
@@ -179,7 +179,6 @@ namespace DriftPaint.Tests
         [Test]
         public void SalaLlenaSinAsientoPropioVuelveAlListadoConElErrorOriginal()
         {
-            PlayerPrefs.DeleteKey(reservationKey);
             var room = new LobbyTransport();
             var manager = new NetworkManager(room);
             var errors = new List<string>();

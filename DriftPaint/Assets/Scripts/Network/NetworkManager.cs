@@ -4,6 +4,7 @@ using System.Text;
 using DriftPaint.Net;
 using DriftPaint.Paint;
 using DriftPaint.Profile;
+using DriftPaint.Save;
 using DriftPaint.Teams;
 using UnityEngine;
 
@@ -66,7 +67,6 @@ namespace DriftPaint.Networking
             public long ExpiresUtcMs;
         }
 
-        readonly string _reservationKey;
         Reservation _reservation;
         Pose? _reservedCarPose;
         float _reservationDeadline;
@@ -78,7 +78,6 @@ namespace DriftPaint.Networking
         public NetworkManager(INetworkProvider provider)
         {
             _provider = provider ?? throw new ArgumentNullException(nameof(provider));
-            _reservationKey = "driftpaint.reservation." + PlayerProfile.LoadNetworkId();
             RestoreReservation();
 
             _provider.ConnectedToServer += OnConnectedToServer;
@@ -364,8 +363,8 @@ namespace DriftPaint.Networking
                 ExpiresUtcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + RoomRules.PlayerTtlMs
             };
             _reservationDeadline = Time.realtimeSinceStartup + RoomRules.PlayerTtlMs / 1000f;
-            PlayerPrefs.SetString(_reservationKey, JsonUtility.ToJson(_reservation));
-            PlayerPrefs.Save();
+            SaveSystem.Data.LastMatch = JsonUtility.ToJson(_reservation);
+            SaveSystem.Save();
         }
 
         /// <summary>Conserva el lugar al cerrar el juego o detener Play, antes de que Photon desarme la sala local.</summary>
@@ -380,10 +379,11 @@ namespace DriftPaint.Networking
 
         void RestoreReservation()
         {
-            if (!PlayerPrefs.HasKey(_reservationKey)) return;
+            string saved = SaveSystem.Data.LastMatch;
+            if (string.IsNullOrEmpty(saved)) return;
             try
             {
-                _reservation = JsonUtility.FromJson<Reservation>(PlayerPrefs.GetString(_reservationKey));
+                _reservation = JsonUtility.FromJson<Reservation>(saved);
             }
             catch (ArgumentException)
             {
@@ -403,9 +403,9 @@ namespace DriftPaint.Networking
         void ForgetReservation()
         {
             _reservation = null;
-            if (!PlayerPrefs.HasKey(_reservationKey)) return;
-            PlayerPrefs.DeleteKey(_reservationKey);
-            PlayerPrefs.Save();
+            if (string.IsNullOrEmpty(SaveSystem.Data.LastMatch)) return;
+            SaveSystem.Data.LastMatch = "";
+            SaveSystem.Save();
         }
 
         #endregion
@@ -432,10 +432,23 @@ namespace DriftPaint.Networking
             else _provider.SendEvent(NetEventCodes.TeamChangeRequest, (byte)0, NetTarget.Master, true);
         }
 
+        /// <summary>Publica el auto del jugador local y lo recuerda para las próximas salas y sesiones.</summary>
         public void SetLocalCar(string carId)
         {
             if (_state != ConnectionState.InRoom || string.IsNullOrEmpty(carId)) return;
             _provider.SetPlayerProperties(LocalActorId, new Dictionary<string, object> { { PlayerKeys.Car, carId } });
+            if (SaveSystem.Data.CarId == carId) return;
+            SaveSystem.Data.CarId = carId;
+            SaveSystem.Save();
+        }
+
+        /// <summary>Al entrar a una sala sin auto elegido, usa el último que confirmó el jugador.</summary>
+        void ApplySavedCar()
+        {
+            string saved = SaveSystem.Data.CarId;
+            if (string.IsNullOrEmpty(saved)) return;
+            foreach (PlayerSummary player in _players)
+                if (player.IsLocal && string.IsNullOrEmpty(player.CarId)) SetLocalCar(saved);
         }
 
         /// <summary>Solo el Master: pasa al jugador al otro equipo si se está entre partidas y quedan parejos.</summary>
@@ -961,6 +974,7 @@ namespace DriftPaint.Networking
             if (IsMaster) EnsureTeams();
 
             SetState(ConnectionState.InRoom);
+            ApplySavedCar();
             if (returningToLobby && LocalReady) SetLocalReady(false);
             RoomChanged?.Invoke();
             PlayersChanged?.Invoke();

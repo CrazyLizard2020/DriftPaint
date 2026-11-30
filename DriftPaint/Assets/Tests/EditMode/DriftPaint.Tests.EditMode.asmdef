@@ -10,7 +10,8 @@
         "Unity.TextMeshPro",
         "DriftPaint.LiveOps",
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "DriftPaint.Save"
     ],
     "includePlatforms": [
         "Editor"
