@@ -41,14 +41,14 @@ namespace DriftPaint.Paint
         {
             public Vector3 position;
             public int frame;
-            public double[] launched;
+            // Último cruce de cada aro, para que el temblor sobre el plano no sume varias cargas en un solo paso.
+            public double[] crossed;
             public void Reset(Vector3 p, Quaternion r) => frame = -1;
         }
 
         readonly List<MatchCar> _cars = new List<MatchCar>();
         readonly Dictionary<CarController, Track> _tracks = new Dictionary<CarController, Track>();
         readonly List<CarController> _removed = new List<CarController>();
-        readonly RaycastHit[] _hits = new RaycastHit[8];
         INetworkMediator _net;
         Snapshot _state;
         string _received;
@@ -134,24 +134,23 @@ namespace DriftPaint.Paint
             {
                 if (!_tracks.TryGetValue(car.Car, out var track))
                 {
-                    track = new Track { frame = -1, launched = new double[_rings.Length] };
+                    track = new Track { frame = -1, crossed = new double[_rings.Length] };
+                    for (int i = 0; i < track.crossed.Length; i++) track.crossed[i] = double.NegativeInfinity;
                     _tracks.Add(car.Car, track);
                     car.Car.Teleported += track.Reset;
                 }
                 Vector3 current = car.Position + Vector3.up * .45f;
                 Vector3 delta = current - track.position;
                 bool continuous = track.frame == Time.frameCount - 1 && delta.sqrMagnitude <= 64f;
-                foreach (var ring in _rings)
-                {
-                    int id = ring.Id;
-                    if (!continuous) { track.launched[id] = double.NegativeInfinity; continue; }
-                    if (ring.OnLaunchRamp(current, delta)) track.launched[id] = _match.Now;
-                    if (_match.Now - track.launched[id] > _settings.launchWindow) continue;
-                    if (!ring.Crosses(track.position, current, _settings.diameter * .5f - _settings.edgeClearance)) continue;
-                    track.launched[id] = double.NegativeInfinity;
-                    if ((car.Team == TeamId.A || car.Team == TeamId.B) && Airborne(current))
-                        Charge(ring, car.Team, car.OwnerActorId);
-                }
+                // Un salto de posición (reaparición o corte de red) no cuenta como cruce.
+                if (continuous && (car.Team == TeamId.A || car.Team == TeamId.B))
+                    foreach (var ring in _rings)
+                    {
+                        if (!ring.Crosses(track.position, current, _settings.diameter * .5f - _settings.edgeClearance)) continue;
+                        bool repeated = _match.Now - track.crossed[ring.Id] < _settings.recrossDelay;
+                        track.crossed[ring.Id] = _match.Now;
+                        if (!repeated) Charge(ring, car.Team, car.OwnerActorId);
+                    }
                 track.frame = Time.frameCount;
                 track.position = current;
             }
@@ -162,13 +161,6 @@ namespace DriftPaint.Paint
                 if (car != null) car.Teleported -= _tracks[car].Reset;
                 _tracks.Remove(car);
             }
-        }
-
-        bool Airborne(Vector3 position)
-        {
-            int count = Physics.RaycastNonAlloc(position, Vector3.down, _hits, 1.25f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++) if (_hits[i].rigidbody == null) return false;
-            return true;
         }
 
         void Charge(PaintRing objective, byte team, int actor)

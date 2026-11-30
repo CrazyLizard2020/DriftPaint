@@ -84,7 +84,7 @@ namespace DriftPaint.EditorTools
                 renderer.lengthScale = 1.15f;
                 renderer.velocityScale = .045f;
                 renderer.sharedMaterial = ArenaArtBuilder.MaterialFor("Gotas", "DriftPaint/Tinta en movimiento");
-                MenuSceneBuilder.Bind(ring, ("_ramp", ramp), ("_rotor", rotor), ("_rim", rim), ("_spray", spray));
+                MenuSceneBuilder.Bind(ring, ("_rotor", rotor), ("_rim", rim), ("_spray", spray));
                 var serialized = new SerializedObject(ring);
                 serialized.FindProperty("_id").intValue = id;
                 serialized.ApplyModifiedPropertiesWithoutUndo();

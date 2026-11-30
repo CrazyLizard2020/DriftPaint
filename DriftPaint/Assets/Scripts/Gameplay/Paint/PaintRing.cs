@@ -4,11 +4,13 @@ using UnityEngine;
 
 namespace DriftPaint.Paint
 {
-    /// <summary>El plano XY local es la abertura; el eje Z apunta en el sentido del salto de la rampa.</summary>
+    /// <summary>
+    /// Aro de pintura. El plano XY local es la abertura. Cuenta cualquier auto que la cruce por el medio,
+    /// desde cualquiera de los dos lados y sin importar cómo llegó (salto, choque o rebote).
+    /// </summary>
     public sealed class PaintRing : MonoBehaviour
     {
         [SerializeField] int _id;
-        [SerializeField] Transform[] _ramps;
         [SerializeField] Transform _rotor;
         [SerializeField] Renderer _rim;
         [SerializeField] Renderer[] _lamps;
@@ -25,45 +27,17 @@ namespace DriftPaint.Paint
 
         void Awake() => _block = new MaterialPropertyBlock();
 
-        /// <summary>Comprueba que el auto avance sobre la mitad alta de la rampa vinculada.</summary>
-        public bool OnLaunchRamp(Vector3 p, Vector3 motion)
-        {
-            if(_ramps == null || motion.sqrMagnitude < 0.0001f) return false;
-
-            foreach (Transform ramp in _ramps) 
-            {
-                if (ramp == null) continue;
-
-                Vector3 v = ramp.InverseTransformPoint(p);
-
-                Vector3 m = ramp.InverseTransformDirection(motion);
-
-                if(Mathf.Abs(m.z) <= 0.01f) continue;
-
-                float surfaceDistance = (v.y - .5f) * ramp.lossyScale.y;
-
-                if (Mathf.Abs(v.x) <= .55f &&
-                    Mathf.Abs(v.z) >= .05f &&
-                    Mathf.Abs(v.z) <= .55f &&
-                    surfaceDistance >= -.35f &&
-                    surfaceDistance <= 1.6f)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        /// <summary>Interseca el segmento de movimiento con la abertura en el sentido del salto.</summary>
+        /// <summary>
+        /// Indica si el tramo entre dos posiciones atraviesa el plano del aro, en cualquier sentido, a menos de
+        /// <paramref name="aperture"/> metros del centro.
+        /// </summary>
         public bool Crosses(Vector3 from, Vector3 to, float aperture)
         {
             if (aperture <= 0) return false;
 
             Vector3 a = transform.InverseTransformPoint(from), b = transform.InverseTransformPoint(to);
-
             if ((a.z < 0) == (b.z < 0)) return false;
 
-            float t = a.z / (a.z + b.z);
             Vector3 hit = Vector3.Lerp(a, b, -a.z / (b.z - a.z));
             return hit.x * hit.x + hit.y * hit.y < aperture * aperture;
         }

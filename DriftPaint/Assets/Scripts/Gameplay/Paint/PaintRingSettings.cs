@@ -2,13 +2,14 @@ using UnityEngine;
 
 namespace DriftPaint.Paint
 {
-    /// <summary>Parámetros compartidos del salto, la disputa y la tinta de los aros.</summary>
+    /// <summary>Parámetros compartidos del cruce, la disputa y la tinta de los aros.</summary>
     [CreateAssetMenu(menuName = "DriftPaint/Pintura/Aros")]
     public sealed class PaintRingSettings : ScriptableObject
     {
         [Min(1)] public float diameter = 8f;
         [Min(0)] public float edgeClearance = .65f;
-        [Min(.1f)] public float launchWindow = 2f;
+        [Tooltip("Segundos que espera el mismo auto para volver a cargar el mismo aro. Evita que el temblor sobre el plano tras un choque sume varias cargas en un solo paso.")]
+        [Min(0)] public float recrossDelay = 1f;
         [Min(.1f)] public float rise = 5f, hold = 5f, fall = 5f, cooldown = 15f;
         [Min(.1f)] public float reach = 15f;
         [Min(0)] public float degreesPerSecond = 240f;
