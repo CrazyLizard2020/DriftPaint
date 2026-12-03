@@ -75,7 +75,7 @@ namespace DriftPaint.Paint
         internal bool Blocks(int cell, int priority)
         {
             if (_settings == null || _settings.paintPriority <= priority) return false;
-            Vector2 point = PaintGrid.CellCenter(cell);
+            Vector2 point = _paint.Layout.CellCenter(cell);
             foreach (var ring in _rings)
                 if (ring.Radius > 0 && (ring.Center - point).sqrMagnitude <= ring.Radius * ring.Radius) return true;
             return false;
@@ -225,14 +225,15 @@ namespace DriftPaint.Paint
 
         void PaintAnnulus(Vector2 center, float inner, float outer, byte team)
         {
-            Vector2 grid = center - Vector2.one * PaintGrid.Origin;
-            int x0 = Mathf.Max(0, Mathf.FloorToInt(grid.x - outer)), x1 = Mathf.Min(PaintGrid.Size-1, Mathf.FloorToInt(grid.x + outer));
-            int z0 = Mathf.Max(0, Mathf.FloorToInt(grid.y - outer)), z1 = Mathf.Min(PaintGrid.Size-1, Mathf.FloorToInt(grid.y + outer));
+            PaintGridLayout layout = _paint.Layout;
+            Vector2 grid = center - layout.Origin;
+            int x0 = Mathf.Max(0, Mathf.FloorToInt(grid.x - outer)), x1 = Mathf.Min(layout.Width-1, Mathf.FloorToInt(grid.x + outer));
+            int z0 = Mathf.Max(0, Mathf.FloorToInt(grid.y - outer)), z1 = Mathf.Min(layout.Height-1, Mathf.FloorToInt(grid.y + outer));
             for (int z = z0; z <= z1; z++)
             for (int x = x0; x <= x1; x++)
             {
-                int cell = PaintGrid.IndexOf(x,z);
-                float d = (PaintGrid.CellCenter(cell) - center).sqrMagnitude;
+                int cell = layout.IndexOf(x,z);
+                float d = (layout.CellCenter(cell) - center).sqrMagnitude;
                 if (d <= outer * outer && (inner <= 0 || d > inner * inner)) _paint.PaintRingCell(cell, team, _settings.paintPriority);
             }
         }

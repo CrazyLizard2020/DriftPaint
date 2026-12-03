@@ -18,7 +18,7 @@ namespace DriftPaint.EditorTools
         public const string ScenePath = "Assets/Scenes/Match_RoyalDriftRoad.unity";
         const string ArtFolder = "Assets/Art/Generated";
         const string MaterialFolder = "Assets/Art/Materials";
-        const float ArenaSize = MatchRules.ArenaSize;
+        const float ArenaSize = DriftPaint.Paint.PaintGridLayout.DefaultSize;
 
         public static readonly MatchSceneBuilder.MapLayout Layout = new MatchSceneBuilder.MapLayout
         {

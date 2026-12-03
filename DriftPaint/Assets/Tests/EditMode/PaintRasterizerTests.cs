@@ -10,7 +10,7 @@ namespace DriftPaint.Tests
         static List<int> Rasterize(Vector3 from, Vector3 to, float width)
         {
             var cells = new List<int>();
-            PaintRasterizer.Rasterize(from, to, width, cells);
+            PaintRasterizer.Rasterize(PaintGridLayout.Default, from, to, width, cells);
             return cells;
         }
 
@@ -20,7 +20,7 @@ namespace DriftPaint.Tests
             var position = new Vector3(0.5f, 0f, 0.5f);
             List<int> cells = Rasterize(position, position, PaintRules.SmallWidth);
 
-            PaintGrid.TryGetIndex(position, out int expected);
+            PaintGridLayout.Default.TryGetIndex(position, out int expected);
             CollectionAssert.AreEqual(new[] { expected }, cells);
         }
 
@@ -50,7 +50,7 @@ namespace DriftPaint.Tests
         {
             List<int> cells = Rasterize(new Vector3(60.2f, 0f, 0.5f), new Vector3(80f, 0f, 0.5f), PaintRules.SmallWidth);
             foreach (int cell in cells)
-                Assert.That(cell, Is.InRange(0, PaintGrid.CellCount - 1));
+                Assert.That(cell, Is.InRange(0, PaintGridLayout.Default.CellCount - 1));
             Assert.AreEqual(4, cells.Count);
         }
 

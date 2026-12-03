@@ -31,7 +31,7 @@ namespace DriftPaint.EditorTools
         const string PrefabFolder = "Assets/Prefabs/Cars";
         const string ArtFolder = "Assets/Art/Generated";
         const string MaterialFolder = "Assets/Art/Materials";
-        const float ArenaSize = MatchRules.ArenaSize;
+        const float ArenaSize = PaintGridLayout.DefaultSize;
 
         static Sprite _white;
         static TMP_FontAsset _titleFont;

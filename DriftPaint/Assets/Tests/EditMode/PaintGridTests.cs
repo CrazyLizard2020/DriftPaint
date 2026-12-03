@@ -10,28 +10,28 @@ namespace DriftPaint.Tests
         [Test]
         public void Index_CoversArenaCorners()
         {
-            Assert.IsTrue(PaintGrid.TryGetIndex(new Vector3(-64f, 0f, -64f), out int first));
+            Assert.IsTrue(PaintGridLayout.Default.TryGetIndex(new Vector3(-64f, 0f, -64f), out int first));
             Assert.AreEqual(0, first);
 
-            Assert.IsTrue(PaintGrid.TryGetIndex(new Vector3(63.99f, 0f, 63.99f), out int last));
-            Assert.AreEqual(PaintGrid.CellCount - 1, last);
+            Assert.IsTrue(PaintGridLayout.Default.TryGetIndex(new Vector3(63.99f, 0f, 63.99f), out int last));
+            Assert.AreEqual(PaintGridLayout.Default.CellCount - 1, last);
 
-            Assert.IsTrue(PaintGrid.TryGetIndex(new Vector3(-63.5f, 0f, -62.5f), out int secondRow));
-            Assert.AreEqual(PaintGrid.Size, secondRow);
+            Assert.IsTrue(PaintGridLayout.Default.TryGetIndex(new Vector3(-63.5f, 0f, -62.5f), out int secondRow));
+            Assert.AreEqual(PaintGridLayout.Default.Width, secondRow);
         }
 
         [Test]
         public void Index_RejectsOutsideArena()
         {
-            Assert.IsFalse(PaintGrid.TryGetIndex(new Vector3(64f, 0f, 0f), out _));
-            Assert.IsFalse(PaintGrid.TryGetIndex(new Vector3(0f, 0f, -64.01f), out _));
+            Assert.IsFalse(PaintGridLayout.Default.TryGetIndex(new Vector3(64f, 0f, 0f), out _));
+            Assert.IsFalse(PaintGridLayout.Default.TryGetIndex(new Vector3(0f, 0f, -64.01f), out _));
         }
 
         [Test]
         public void CellCenter_MatchesIndex()
         {
-            PaintGrid.TryGetIndex(new Vector3(10.3f, 0f, -20.7f), out int index);
-            Vector2 center = PaintGrid.CellCenter(index);
+            PaintGridLayout.Default.TryGetIndex(new Vector3(10.3f, 0f, -20.7f), out int index);
+            Vector2 center = PaintGridLayout.Default.CellCenter(index);
             Assert.AreEqual(10.5f, center.x, 1e-4f);
             Assert.AreEqual(-20.5f, center.y, 1e-4f);
         }
@@ -41,7 +41,7 @@ namespace DriftPaint.Tests
         {
             var grid = new PaintGrid();
             var position = new Vector3(3.2f, 0f, 4.8f);
-            PaintGrid.TryGetIndex(position, out int index);
+            PaintGridLayout.Default.TryGetIndex(position, out int index);
 
             Assert.AreEqual(TeamId.None, grid.GetTeamAt(position));
             grid.Paint(index, TeamId.B, 7);

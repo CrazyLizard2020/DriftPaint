@@ -22,6 +22,15 @@ namespace DriftPaint.Paint
     /// </summary>
     public class PaintSystem : MonoBehaviour, IPaintSurfaceQuery
     {
+        [Header("Grilla")]
+        [Tooltip("Celdas de 1 x 1 m en X (ancho) y en Z (largo). Entre los dos no pueden pasar de 65536 celdas " +
+                 "(por ejemplo 256 x 256), porque cada celda viaja por red como un ushort. Se lee al empezar la " +
+                 "partida: cambiarlo en Play no tiene efecto hasta la próxima.")]
+        [SerializeField] Vector2Int _gridSize = new Vector2Int(PaintGridLayout.DefaultSize, PaintGridLayout.DefaultSize);
+        [Tooltip("Centro de la grilla en el mundo (X, Z). La pintura cubre de centro - tamaño / 2 a centro + tamaño / 2.")]
+        [SerializeField] Vector2 _gridCenter = Vector2.zero;
+
+        [Header("Partida")]
         [SerializeField] MatchController _match;
         [SerializeField] PaintRingSystem _rings;
         [Tooltip("Cada cuántos segundos el Master manda los cambios de la grilla.")]
@@ -47,8 +56,8 @@ namespace DriftPaint.Paint
             public Action<Vector3, Quaternion> OnTeleported;
         }
 
-        readonly PaintGrid _confirmed = new PaintGrid();
-        readonly byte[] _display = new byte[PaintGrid.CellCount];
+        PaintGrid _confirmed;
+        byte[] _display;
         readonly Dictionary<int, float> _predicted = new Dictionary<int, float>();
         readonly List<int> _expired = new List<int>();
         readonly List<TrackedCar> _cars = new List<TrackedCar>();
@@ -59,7 +68,7 @@ namespace DriftPaint.Paint
         // Hasta cuándo está aturdido cada auto ajeno, según los impactos que publica el Master.
         readonly Dictionary<int, float> _stunnedUntil = new Dictionary<int, float>();
         // Hasta cuándo cada celda ignora los rastros de los autos porque la pintó una explosión.
-        readonly float[] _protectedUntil = new float[PaintGrid.CellCount];
+        float[] _protectedUntil;
 
         INetworkMediator _mediator;
         bool _online;
@@ -67,20 +76,122 @@ namespace DriftPaint.Paint
         float _sendTimer;
         float _expireTimer;
 
-        public PaintGrid Confirmed => _confirmed;
+        /// <summary>
+        /// Forma de la grilla de este mapa. Una vez creada la grilla queda fija; antes se arma con lo que
+        /// dice el Inspector.
+        /// </summary>
+        public PaintGridLayout Layout => _confirmed != null ? _confirmed.Layout : LayoutFromInspector();
+
+        public PaintGrid Confirmed
+        {
+            get
+            {
+                EnsureGrid();
+                return _confirmed;
+            }
+        }
         /// <summary>El Master, o este cliente si se juega solo.</summary>
         public bool IsAuthority => !_online || _mediator.IsMaster;
 
         /// <summary>Celda que cambió en la grilla que se ve: índice y equipo.</summary>
         public event Action<int, byte> DisplayChanged;
 
-        public byte GetTeamAt(Vector3 worldPosition) =>
-            PaintGrid.TryGetIndex(worldPosition, out int index) ? _display[index] : TeamId.None;
+        public byte GetTeamAt(Vector3 worldPosition)
+        {
+            EnsureGrid();
+            return _confirmed.Layout.TryGetIndex(worldPosition, out int index) ? _display[index] : TeamId.None;
+        }
 
-        public byte GetDisplayTeam(int index) => _display[index];
+        public byte GetDisplayTeam(int index)
+        {
+            EnsureGrid();
+            return _display[index];
+        }
+
+        #region Tamaño de la grilla
+
+        PaintGridLayout LayoutFromInspector()
+        {
+            if (PaintGridLayout.IsValidSize(_gridSize.x, _gridSize.y))
+                return PaintGridLayout.Centered(_gridSize.x, _gridSize.y, _gridCenter);
+
+            Debug.LogError($"[PaintSystem] La grilla de {_gridSize.x} x {_gridSize.y} pasa de {PaintGridLayout.MaxCells} celdas " +
+                           $"o tiene un lado vacío. Se usa la de {PaintGridLayout.DefaultSize} x {PaintGridLayout.DefaultSize}.", this);
+            return PaintGridLayout.Centered(PaintGridLayout.DefaultSize, PaintGridLayout.DefaultSize, _gridCenter);
+        }
+
+        /// <summary>
+        /// Crea la grilla la primera vez que alguien la necesita: otro componente de la escena puede pedirla en
+        /// su OnEnable antes de que corra el Awake de este.
+        /// </summary>
+        void EnsureGrid()
+        {
+            if (_confirmed != null) return;
+            PaintGridLayout layout = LayoutFromInspector();
+            _confirmed = new PaintGrid(layout);
+            _display = new byte[layout.CellCount];
+            _protectedUntil = new float[layout.CellCount];
+        }
+
+        /// <summary>
+        /// Ajusta un tamaño para que entre en el máximo de celdas: si se pasa, achica el lado que se acaba de
+        /// cambiar (o el más largo si cambiaron los dos). Devuelve true si tuvo que corregirlo.
+        /// </summary>
+        public static bool ClampGridSize(ref Vector2Int size, Vector2Int previous)
+        {
+            Vector2Int original = size;
+            size.x = Mathf.Clamp(size.x, 1, PaintGridLayout.MaxCells);
+            size.y = Mathf.Clamp(size.y, 1, PaintGridLayout.MaxCells);
+            if ((long)size.x * size.y > PaintGridLayout.MaxCells)
+            {
+                bool xChanged = size.x != previous.x, yChanged = size.y != previous.y;
+                bool shrinkX = xChanged != yChanged ? xChanged : size.x >= size.y;
+                if (shrinkX) size.x = PaintGridLayout.MaxCells / size.y;
+                else size.y = PaintGridLayout.MaxCells / size.x;
+            }
+            return size != original;
+        }
+
+#if UNITY_EDITOR
+        Vector2Int _lastValidGridSize = new Vector2Int(PaintGridLayout.DefaultSize, PaintGridLayout.DefaultSize);
+
+        /// <summary>Aviso del último tamaño rechazado, para mostrarlo en el Inspector. Vacío si no hubo.</summary>
+        public string GridSizeWarning { get; private set; }
+
+        void OnValidate()
+        {
+            Vector2Int requested = _gridSize;
+            if (ClampGridSize(ref _gridSize, _lastValidGridSize))
+            {
+                GridSizeWarning = $"La grilla de {requested.x} x {requested.y} ({(long)requested.x * requested.y:N0} celdas) pasa del máximo de " +
+                                  $"{PaintGridLayout.MaxCells:N0} celdas. Se ajustó a {_gridSize.x} x {_gridSize.y}.";
+                Debug.LogWarning($"[PaintSystem] {GridSizeWarning}", this);
+            }
+            else if (_gridSize != _lastValidGridSize)
+            {
+                GridSizeWarning = null;
+            }
+            _lastValidGridSize = _gridSize;
+        }
+
+        void OnDrawGizmosSelected()
+        {
+            PaintGridLayout layout = Layout;
+            Vector3 center = new Vector3(layout.Center.x, 0.05f, layout.Center.y);
+            Gizmos.color = new Color(0.1f, 0.9f, 0.95f, 0.9f);
+            Gizmos.DrawWireCube(center, new Vector3(layout.Width, 0f, layout.Height));
+            Gizmos.color = new Color(0.1f, 0.9f, 0.95f, 0.08f);
+            Gizmos.DrawCube(center, new Vector3(layout.Width, 0.01f, layout.Height));
+        }
+#endif
+
+        #endregion
+
+        void Awake() => EnsureGrid();
 
         void OnEnable()
         {
+            EnsureGrid();
             _confirmed.CellChanged += OnConfirmedChanged;
 
             _mediator = NetworkServices.Mediator;
@@ -133,7 +244,7 @@ namespace DriftPaint.Paint
             if (!IsAuthority || team == TeamId.None) return;
 
             _cells.Clear();
-            PaintRasterizer.RasterizeSquare(center, size, _cells);
+            PaintRasterizer.RasterizeSquare(_confirmed.Layout, center, size, _cells);
             float until = Time.time + protectSeconds;
             foreach (int cell in _cells)
             {
@@ -152,7 +263,7 @@ namespace DriftPaint.Paint
             if (protectSeconds > 0f)
             {
                 _cells.Clear();
-                PaintRasterizer.RasterizeSquare(center, size, _cells);
+                PaintRasterizer.RasterizeSquare(_confirmed.Layout, center, size, _cells);
                 float until = Time.time + protectSeconds;
                 foreach (int cell in _cells)
                 {
@@ -297,7 +408,7 @@ namespace DriftPaint.Paint
                     && (position - tracked.Last[i]).sqrMagnitude < maxStep * maxStep
                     && IsNearGround(position))
                 {
-                    PaintRasterizer.Rasterize(tracked.Last[i], position, width, _cells);
+                    PaintRasterizer.Rasterize(_confirmed.Layout, tracked.Last[i], position, width, _cells);
                 }
                 tracked.Last[i] = position;
             }
@@ -408,7 +519,7 @@ namespace DriftPaint.Paint
             {
                 foreach (ushort cell in stroke.Cells)
                 {
-                    if (cell >= PaintGrid.CellCount) continue;
+                    if (cell >= _confirmed.CellCount) continue;
                     _confirmed.Paint(cell, stroke.Team, stroke.ActorId);
                     // También cuando no cambió: lo predicho queda confirmado.
                     _predicted.Remove(cell);
@@ -419,7 +530,7 @@ namespace DriftPaint.Paint
 
         void OnSnapshotRequested(int actorId)
         {
-            var snapshot = new PaintSnapshot();
+            var snapshot = new PaintSnapshot(_confirmed.Layout);
             _confirmed.CopyTo(snapshot.Teams, snapshot.Owners);
             snapshot.Players.AddRange(_confirmed.Players);
             _mediator.SendPaintSnapshot(actorId, snapshot);
@@ -428,10 +539,16 @@ namespace DriftPaint.Paint
         void OnSnapshotReceived(PaintSnapshot snapshot)
         {
             if (IsAuthority) return;
+            if (snapshot.Width != _confirmed.Layout.Width || snapshot.Height != _confirmed.Layout.Height)
+            {
+                Debug.LogError($"[PaintSystem] El Master mandó una grilla de {snapshot.Width} x {snapshot.Height} y la de este mapa es " +
+                               $"{_confirmed.Layout.Width} x {_confirmed.Layout.Height}. Se ignora: revisar que todos tengan la misma versión de la escena.", this);
+                return;
+            }
 
             _confirmed.Load(snapshot.Teams, snapshot.Owners, snapshot.Players);
             _predicted.Clear();
-            for (int i = 0; i < PaintGrid.CellCount; i++)
+            for (int i = 0; i < _confirmed.CellCount; i++)
                 SetDisplay(i, _confirmed.GetTeam(i));
         }
 

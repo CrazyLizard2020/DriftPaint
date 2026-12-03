@@ -121,7 +121,7 @@ namespace DriftPaint.Tests
         static List<int> Square(Vector3 center, int size)
         {
             var cells = new List<int>();
-            PaintRasterizer.RasterizeSquare(center, size, cells);
+            PaintRasterizer.RasterizeSquare(PaintGridLayout.Default, center, size, cells);
             return cells;
         }
 
@@ -133,11 +133,11 @@ namespace DriftPaint.Tests
 
             Assert.AreEqual(25, cells.Count);
             Assert.AreEqual(25, cells.Distinct().Count());
-            PaintGrid.TryGetIndex(center, out int middle);
+            PaintGridLayout.Default.TryGetIndex(center, out int middle);
             Assert.Contains(middle, cells);
-            PaintGrid.TryGetIndex(center + new Vector3(2f, 0f, -2f), out int corner);
+            PaintGridLayout.Default.TryGetIndex(center + new Vector3(2f, 0f, -2f), out int corner);
             Assert.Contains(corner, cells);
-            PaintGrid.TryGetIndex(center + new Vector3(3f, 0f, 0f), out int outside);
+            PaintGridLayout.Default.TryGetIndex(center + new Vector3(3f, 0f, 0f), out int outside);
             Assert.IsFalse(cells.Contains(outside));
         }
 
@@ -150,7 +150,7 @@ namespace DriftPaint.Tests
         [Test]
         public void Square_IsClippedAtTheGridEdge()
         {
-            Vector3 corner = new Vector3(PaintGrid.Origin + 0.5f, 0f, PaintGrid.Origin + 0.5f);
+            Vector3 corner = new Vector3(PaintGridLayout.Default.OriginX + 0.5f, 0f, PaintGridLayout.Default.OriginX + 0.5f);
             Assert.AreEqual(9, Square(corner, 5).Count);
         }
     }

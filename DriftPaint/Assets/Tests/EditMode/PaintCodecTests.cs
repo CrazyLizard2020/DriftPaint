@@ -43,9 +43,9 @@ namespace DriftPaint.Tests
         [Test]
         public void Snapshot_RoundTrip()
         {
-            var snapshot = new PaintSnapshot();
+            var snapshot = new PaintSnapshot(PaintGridLayout.Default);
             var random = new System.Random(42);
-            for (int i = 0; i < PaintGrid.CellCount; i++)
+            for (int i = 0; i < PaintGridLayout.Default.CellCount; i++)
             {
                 int roll = random.Next(10);
                 if (roll < 4) continue;
@@ -66,18 +66,18 @@ namespace DriftPaint.Tests
         [Test]
         public void Snapshot_TeamsNeverExceedFourKilobytes()
         {
-            var noisy = new PaintSnapshot();
+            var noisy = new PaintSnapshot(PaintGridLayout.Default);
             var random = new System.Random(7);
-            for (int i = 0; i < PaintGrid.CellCount; i++) noisy.Teams[i] = (byte)random.Next(3);
+            for (int i = 0; i < PaintGridLayout.Default.CellCount; i++) noisy.Teams[i] = (byte)random.Next(3);
 
-            // Formato (1) + 4096 bytes como máximo de equipos + corridas de dueños vacías (4 + 6) + jugadores (1).
-            Assert.LessOrEqual(PaintCodec.EncodeSnapshot(noisy).Length, 1 + 4096 + 10 + 1);
+            // Ancho y alto (8) + formato (1) + 4096 bytes como máximo de equipos + corridas de dueños vacías (4 + 6) + jugadores (1).
+            Assert.LessOrEqual(PaintCodec.EncodeSnapshot(noisy).Length, 8 + 1 + 4096 + 10 + 1);
         }
 
         [Test]
         public void Snapshot_EmptyGridIsTiny()
         {
-            Assert.Less(PaintCodec.EncodeSnapshot(new PaintSnapshot()).Length, 64);
+            Assert.Less(PaintCodec.EncodeSnapshot(new PaintSnapshot(PaintGridLayout.Default)).Length, 64);
         }
     }
 }

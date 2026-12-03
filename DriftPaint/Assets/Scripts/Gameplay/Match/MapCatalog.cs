@@ -48,12 +48,4 @@ namespace DriftPaint.Match
             }
         }
     }
-
-    /// <summary>Valores fijos de la partida.</summary>
-    public static class MatchRules
-    {
-        /// <summary>Lado de la arena en metros. Cada celda de la grilla mide 1 x 1 m.</summary>
-        public const int ArenaSize = 128;
-        public const int TotalCells = ArenaSize * ArenaSize;
-    }
 }

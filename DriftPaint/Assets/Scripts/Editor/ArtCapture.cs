@@ -275,7 +275,7 @@ namespace DriftPaint.EditorTools
             Color32 a = palette != null ? (Color32)palette.Get(TeamId.A).Main : new Color32(24, 223, 240, 255);
             Color32 b = palette != null ? (Color32)palette.Get(TeamId.B).Main : new Color32(255, 122, 26, 255);
             if (mockup) a = palette.Get(TeamId.A, MockupPair).Main;
-            int size = PaintGrid.Size;
+            int size = PaintGridLayout.DefaultSize;
             var pixels = new Color32[size * size];
             for (int y = 0; y < size; y++)
                 for (int x = 0; x < size; x++)

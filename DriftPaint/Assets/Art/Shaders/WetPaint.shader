@@ -24,6 +24,10 @@ Shader "DriftPaint/Pintura húmeda"
             half _Pigment, _PrintStrength;
             CBUFFER_END
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+            // Global que pone PaintSurfaceView: esquina X, esquina Z, ancho y largo de la grilla en celdas de 1 m.
+            // Sin partida (ancho 0) se usa la grilla de 128 x 128 centrada en el origen.
+            float4 _PaintGrid;
+            float4 PaintGrid() { return _PaintGrid.z > 0 ? _PaintGrid : float4(-64, -64, 128, 128); }
             // La sombra tiñe hacia violeta sin apagar el matiz del equipo.
             #define PAINT_SHADOW half3(.60, .58, .76)
             struct Input { float4 vertex:POSITION; float3 normal:NORMAL; };
@@ -31,18 +35,19 @@ Shader "DriftPaint/Pintura húmeda"
             Link Vert(Input v) {
                 Link o; o.world = TransformObjectToWorld(v.vertex.xyz);
                 o.world += TransformObjectToWorldNormal(v.normal)*.007;
-                o.clip = TransformWorldToHClip(o.world); o.uv=o.world.xz/128+.5; return o;
+                o.clip = TransformWorldToHClip(o.world); o.uv=o.world.xz-PaintGrid().xy; return o;
             }
             half4 Frag(Link i):SV_Target {
-                float2 p=i.uv*128;
+                float2 size=PaintGrid().zw;
+                float2 p=i.uv;
                 float waves=sin(p.x*4.8+p.y*2.1)+.46*sin(p.y*10.4-p.x*5.9)+.16*sin(p.x*32+p.y*14);
                 float2 q=p+float2(waves,.65*sin(p.y*6.2+p.x*3.8))*.16;
                 float2 f=frac(q-.5), base=floor(q-.5)+.5;
                 f=smoothstep(.16,.84,f);
-                half4 a=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,base/128);
-                half4 b=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,(base+float2(1,0))/128);
-                half4 c=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,(base+float2(0,1))/128);
-                half4 d=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,(base+1)/128);
+                half4 a=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,base/size);
+                half4 b=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,(base+float2(1,0))/size);
+                half4 c=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,(base+float2(0,1))/size);
+                half4 d=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,(base+1)/size);
                 half4 mixInk=lerp(lerp(a,b,f.x),lerp(c,d,f.x),f.y);
                 clip(mixInk.a-.47);
                 // La cobertura redondea el menisco; cada celda conserva el pigmento de su dueño.

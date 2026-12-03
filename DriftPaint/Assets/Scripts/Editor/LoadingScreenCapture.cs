@@ -557,7 +557,7 @@ namespace DriftPaint.EditorTools
 
         static Texture2D Grid(Color32[] pixels)
         {
-            var texture = new Texture2D(PaintGrid.Size, PaintGrid.Size, TextureFormat.RGBA32, false)
+            var texture = new Texture2D(PaintGridLayout.DefaultSize, PaintGridLayout.DefaultSize, TextureFormat.RGBA32, false)
             {
                 filterMode = FilterMode.Point,
                 wrapMode = TextureWrapMode.Clamp,
@@ -568,11 +568,11 @@ namespace DriftPaint.EditorTools
             return texture;
         }
 
-        static Vector2 World(int x, int z) => new Vector2(x + 0.5f + PaintGrid.Origin, z + 0.5f + PaintGrid.Origin);
+        static Vector2 World(int x, int z) => PaintGridLayout.Default.Origin + new Vector2(x + 0.5f, z + 0.5f);
 
         static Color32[] Fill(Func<Vector2, float, Color32> cell)
         {
-            int size = PaintGrid.Size;
+            int size = PaintGridLayout.DefaultSize;
             var pixels = new Color32[size * size];
             for (int z = 0; z < size; z++)
                 for (int x = 0; x < size; x++)

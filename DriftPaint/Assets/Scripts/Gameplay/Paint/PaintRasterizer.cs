@@ -50,7 +50,7 @@ namespace DriftPaint.Paint
     /// </summary>
     public static class PaintRasterizer
     {
-        public static void Rasterize(Vector3 from, Vector3 to, float width, List<int> cells)
+        public static void Rasterize(in PaintGridLayout layout, Vector3 from, Vector3 to, float width, List<int> cells)
         {
             if (width <= 0f) return;
 
@@ -58,10 +58,11 @@ namespace DriftPaint.Paint
             var a = new Vector2(from.x, from.z);
             var b = new Vector2(to.x, to.z);
 
-            int minX = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.x, b.x) - radius - PaintGrid.Origin));
-            int maxX = Mathf.Min(PaintGrid.Size - 1, Mathf.FloorToInt(Mathf.Max(a.x, b.x) + radius - PaintGrid.Origin));
-            int minZ = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.y, b.y) - radius - PaintGrid.Origin));
-            int maxZ = Mathf.Min(PaintGrid.Size - 1, Mathf.FloorToInt(Mathf.Max(a.y, b.y) + radius - PaintGrid.Origin));
+            float originX = layout.OriginX, originZ = layout.OriginZ;
+            int minX = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.x, b.x) - radius - originX));
+            int maxX = Mathf.Min(layout.Width - 1, Mathf.FloorToInt(Mathf.Max(a.x, b.x) + radius - originX));
+            int minZ = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.y, b.y) - radius - originZ));
+            int maxZ = Mathf.Min(layout.Height - 1, Mathf.FloorToInt(Mathf.Max(a.y, b.y) + radius - originZ));
             if (minX > maxX || minZ > maxZ) return;
 
             Vector2 ab = b - a;
@@ -72,11 +73,11 @@ namespace DriftPaint.Paint
             {
                 for (int x = minX; x <= maxX; x++)
                 {
-                    var center = new Vector2(x + PaintGrid.Origin + 0.5f, z + PaintGrid.Origin + 0.5f);
+                    var center = new Vector2(x + originX + 0.5f, z + originZ + 0.5f);
                     float t = lengthSq > 0f ? Mathf.Clamp01(Vector2.Dot(center - a, ab) / lengthSq) : 0f;
                     Vector2 closest = a + ab * t;
                     if ((center - closest).sqrMagnitude <= radiusSq)
-                        cells.Add(PaintGrid.IndexOf(x, z));
+                        cells.Add(layout.IndexOf(x, z));
                 }
             }
         }
@@ -85,20 +86,20 @@ namespace DriftPaint.Paint
         /// Cuadrado de size x size celdas alineado con la grilla, con la celda de center en el medio
         /// (con lado par, el centro queda en la mitad de abajo a la izquierda). Se recorta en los bordes.
         /// </summary>
-        public static void RasterizeSquare(Vector3 center, int size, List<int> cells)
+        public static void RasterizeSquare(in PaintGridLayout layout, Vector3 center, int size, List<int> cells)
         {
             if (size <= 0) return;
 
-            int startX = Mathf.FloorToInt(center.x - PaintGrid.Origin - size * 0.5f + 0.5f);
-            int startZ = Mathf.FloorToInt(center.z - PaintGrid.Origin - size * 0.5f + 0.5f);
+            int startX = Mathf.FloorToInt(center.x - layout.OriginX - size * 0.5f + 0.5f);
+            int startZ = Mathf.FloorToInt(center.z - layout.OriginZ - size * 0.5f + 0.5f);
             int minX = Mathf.Max(0, startX);
             int minZ = Mathf.Max(0, startZ);
-            int maxX = Mathf.Min(PaintGrid.Size - 1, startX + size - 1);
-            int maxZ = Mathf.Min(PaintGrid.Size - 1, startZ + size - 1);
+            int maxX = Mathf.Min(layout.Width - 1, startX + size - 1);
+            int maxZ = Mathf.Min(layout.Height - 1, startZ + size - 1);
 
             for (int z = minZ; z <= maxZ; z++)
                 for (int x = minX; x <= maxX; x++)
-                    cells.Add(PaintGrid.IndexOf(x, z));
+                    cells.Add(layout.IndexOf(x, z));
         }
     }
 }

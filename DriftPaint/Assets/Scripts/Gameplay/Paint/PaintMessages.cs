@@ -32,22 +32,40 @@ namespace DriftPaint.Paint
     /// <summary>Grilla completa con dueños y contadores, para quien entra o vuelve a una partida empezada.</summary>
     public sealed class PaintSnapshot
     {
-        public readonly byte[] Teams = new byte[PaintGrid.CellCount];
-        public readonly int[] Owners = new int[PaintGrid.CellCount];
+        public readonly int Width;
+        public readonly int Height;
+        public readonly byte[] Teams;
+        public readonly int[] Owners;
         public readonly List<PlayerPaintCount> Players = new List<PlayerPaintCount>();
+
+        public PaintSnapshot(int width, int height)
+        {
+            if (!PaintGridLayout.IsValidSize(width, height))
+                throw new ArgumentOutOfRangeException(nameof(width), $"Grilla de pintura inválida: {width} x {height}.");
+            Width = width;
+            Height = height;
+            Teams = new byte[width * height];
+            Owners = new int[width * height];
+        }
+
+        public PaintSnapshot(PaintGridLayout layout) : this(layout.Width, layout.Height) { }
+
+        public int CellCount => Teams.Length;
     }
 
     /// <summary>
     /// Formato binario de los mensajes de pintura, escrito a mano para que pesen poco.
     /// PaintDelta: secuencia, y por jugador su actor, equipo y los índices de celda en ushort.
-    /// PaintSnapshot: equipos en 2 bits por celda (4 KB sin comprimir) comprimidos con RLE,
-    /// dueños como corridas de (actor, largo) y los contadores de cada jugador.
+    /// PaintSnapshot: ancho y alto de la grilla, equipos en 2 bits por celda (4 KB sin comprimir en una
+    /// grilla de 128 x 128, 16 KB en el máximo de 65536 celdas) comprimidos con RLE, dueños como corridas de
+    /// (actor, largo) y los contadores de cada jugador.
     /// </summary>
     public static class PaintCodec
     {
         const byte TeamsRaw = 0;
         const byte TeamsRle = 1;
-        const int PackedTeamBytes = PaintGrid.CellCount / 4;
+
+        static int PackedTeamBytes(int cellCount) => (cellCount + 3) / 4;
 
         public static byte[] EncodeDelta(PaintDelta delta)
         {
@@ -97,6 +115,8 @@ namespace DriftPaint.Paint
             using (var stream = new MemoryStream(512))
             using (var writer = new BinaryWriter(stream))
             {
+                writer.Write(snapshot.Width);
+                writer.Write(snapshot.Height);
                 byte[] packed = PackTeams(snapshot.Teams);
                 byte[] rle = RunLengthEncode(packed);
                 if (rle.Length < packed.Length)
@@ -115,7 +135,7 @@ namespace DriftPaint.Paint
                 var runs = new List<(int actor, ushort length)>();
                 int current = snapshot.Owners[0];
                 int length = 0;
-                for (int i = 0; i < PaintGrid.CellCount; i++)
+                for (int i = 0; i < snapshot.CellCount; i++)
                 {
                     int owner = snapshot.Owners[i];
                     if (owner == current && length < ushort.MaxValue)
@@ -150,13 +170,14 @@ namespace DriftPaint.Paint
 
         public static PaintSnapshot DecodeSnapshot(byte[] data)
         {
-            var snapshot = new PaintSnapshot();
             using (var reader = new BinaryReader(new MemoryStream(data)))
             {
+                var snapshot = new PaintSnapshot(reader.ReadInt32(), reader.ReadInt32());
+                int packedBytes = PackedTeamBytes(snapshot.CellCount);
                 byte format = reader.ReadByte();
                 byte[] packed = format == TeamsRle
-                    ? RunLengthDecode(reader.ReadBytes(reader.ReadUInt16()), PackedTeamBytes)
-                    : reader.ReadBytes(PackedTeamBytes);
+                    ? RunLengthDecode(reader.ReadBytes(reader.ReadUInt16()), packedBytes)
+                    : reader.ReadBytes(packedBytes);
                 UnpackTeams(packed, snapshot.Teams);
 
                 int runCount = reader.ReadInt32();
@@ -165,7 +186,7 @@ namespace DriftPaint.Paint
                 {
                     int actor = reader.ReadInt32();
                     int runLength = reader.ReadUInt16();
-                    for (int i = 0; i < runLength && cell < PaintGrid.CellCount; i++)
+                    for (int i = 0; i < runLength && cell < snapshot.CellCount; i++)
                         snapshot.Owners[cell++] = actor;
                 }
 
@@ -179,21 +200,21 @@ namespace DriftPaint.Paint
                         Steals = reader.ReadInt32()
                     });
                 }
+                return snapshot;
             }
-            return snapshot;
         }
 
         static byte[] PackTeams(byte[] teams)
         {
-            var packed = new byte[PackedTeamBytes];
-            for (int i = 0; i < PaintGrid.CellCount; i++)
+            var packed = new byte[PackedTeamBytes(teams.Length)];
+            for (int i = 0; i < teams.Length; i++)
                 packed[i >> 2] |= (byte)((teams[i] & 0x3) << ((i & 3) * 2));
             return packed;
         }
 
         static void UnpackTeams(byte[] packed, byte[] teams)
         {
-            for (int i = 0; i < PaintGrid.CellCount; i++)
+            for (int i = 0; i < teams.Length; i++)
                 teams[i] = (byte)((packed[i >> 2] >> ((i & 3) * 2)) & 0x3);
         }
 
