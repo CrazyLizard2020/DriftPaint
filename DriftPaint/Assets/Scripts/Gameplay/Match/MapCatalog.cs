@@ -10,10 +10,14 @@ namespace DriftPaint.Match
         public const string GraffithasiaId = "graffithasia";
         public const string RoyalDriftRoadId = "royal_drift_road";
         public const string FaceToFaceID = "face_to_face";
+        public const string SumoRealmID = "sumo_realm";
+        public const string CityBlockID = "city_block";
+        public const string DriftRoomsID = "drift_rooms";
         /// <summary>Mapa que se usa al crear una sala sin elegir otro y al jugar sin sala.</summary>
         public const string DefaultMapId = GraffithasiaId;
 
-        static readonly string[] MapIds = { GraffithasiaId, RoyalDriftRoadId, FaceToFaceID };
+        static readonly string[] MapIds = { GraffithasiaId, RoyalDriftRoadId, FaceToFaceID, 
+                                            SumoRealmID, CityBlockID, DriftRoomsID };
 
         /// <summary>Todos los mapas del juego, en el orden en que se ofrecen.</summary>
         public static System.Collections.Generic.IReadOnlyList<string> All => MapIds;
@@ -32,6 +36,8 @@ namespace DriftPaint.Match
         {
             switch (mapId)
             {
+                case CityBlockID: return "Match_CityBlock";
+                case SumoRealmID: return "Match_SumoRealm";
                 case FaceToFaceID: return "Match_Face2Face";
                 case RoyalDriftRoadId: return "Match_RoyalDriftRoad";
                 case GraffithasiaId:
@@ -43,6 +49,8 @@ namespace DriftPaint.Match
         {
             switch (mapId)
             {
+                case CityBlockID: return "City Block";
+                case SumoRealmID: return "Sumo Realm";
                 case FaceToFaceID: return "Face2Face";
                 case GraffithasiaId: return "Graffithasia";
                 case RoyalDriftRoadId: return "Royal Drift Road";

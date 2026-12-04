@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Match_RoyalDriftRoad.unity
     guid: a15a7bf7bb54d144ab7f20364c3a988d
+  - enabled: 1
+    path: Assets/Scenes/Match_SumoRealm.unity
+    guid: b6edd1effab0ae148a615cd8bb7a84b4
+  - enabled: 1
+    path: Assets/Scenes/Match_CityBlock.unity
+    guid: 078b5a99b77e8bf4fa1103c360bd3c86
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 47ef58036f9ad4047ae0e289ffada4bc, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
