@@ -29,6 +29,7 @@ namespace DriftPaint.Match
         [SerializeField, Range(0.05f, 1f)] float _ghostAlpha = 0.35f;
         [Tooltip("Segundos de espera después de volver a la sala para que llegue el auto propio antes de crear otro.")]
         [SerializeField, Min(0.5f)] float _rejoinCarTimeout = 3f;
+        [SerializeField] CarUnlockRulesSO _unlockRules;
 
         readonly Dictionary<CarController, int> _owners = new Dictionary<CarController, int>();
         readonly Dictionary<CarController, CarNameplate> _nameplates = new Dictionary<CarController, CarNameplate>();
@@ -126,7 +127,7 @@ namespace DriftPaint.Match
             foreach (GameObject prefab in _carPrefabs)
                 if (prefab != null) available.Add(prefab.name);
 
-            string picked = CarChoice.Resolve(carId, _mediator.LocalActorId, LiveOps.Room.EnabledCars(available));
+            string picked = _unlockRules.ResolveLocal(carId, _mediator.LocalActorId, LiveOps.Room.EnabledCars(available));
             foreach (GameObject prefab in _carPrefabs)
                 if (prefab != null && prefab.name == picked) return prefab;
 

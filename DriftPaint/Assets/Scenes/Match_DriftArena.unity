@@ -49091,6 +49091,7 @@ MonoBehaviour:
   _ghostMaterial: {fileID: 2100000, guid: 6086e8466057522449ee3cb846e98c75, type: 2}
   _ghostAlpha: 0.35
   _rejoinCarTimeout: 3
+  _unlockRules: {fileID: 11400000, guid: 1a9ee761574f92b499c0813ae064b904, type: 2}
 --- !u!114 &2063104695
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -3,6 +3,7 @@ using DriftPaint.Cars;
 using DriftPaint.LiveOperations;
 using DriftPaint.Net;
 using DriftPaint.Teams;
+using DriftPaint.Save;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,7 @@ namespace DriftPaint.UI.Menu
     {
         [SerializeField] CarCatalogSO _catalog;
         [SerializeField] TeamPaletteSO _teamPalette;
+        [SerializeField] CarUnlockRulesSO _unlockRules;
 
         [Header("Vista grande")]
         [SerializeField] Image _previewImage;
@@ -72,13 +74,20 @@ namespace DriftPaint.UI.Menu
             var ids = new List<string>(_catalog.Count);
             for (int i = 0; i < _catalog.Count; i++) ids.Add(_catalog.Get(i).Id);
             IReadOnlyList<string> enabled = LiveOps.Room.EnabledCars(ids);
+            // Solo se muestran los habilitados que este jugador tiene desbloqueados.
+            IReadOnlyList<string> available = _unlockRules != null
+                ? _unlockRules.Available(enabled, SaveSystem.Data.Stats)
+                : enabled;
             _visible.Clear();
-            foreach (string id in enabled) _visible.Add(_catalog.IndexOf(id));
+            foreach (string id in available) _visible.Add(_catalog.IndexOf(id));
 
             PlayerSummary local = LocalPlayer();
             _team = local.Team == TeamId.B ? TeamId.B : TeamId.A;
-            // El auto puesto es el que va a usar en la partida: el elegido si sigue habilitado, o el de reemplazo.
-            _current = Mathf.Max(0, _catalog.IndexOf(CarChoice.Resolve(local.CarId, local.ActorId, enabled)));
+            // El auto puesto es el elegido si está disponible, o el auto por defecto.
+            string currentId = _unlockRules != null
+                ? _unlockRules.ResolveLocal(local.CarId, local.ActorId, enabled)
+                : CarChoice.Resolve(local.CarId, local.ActorId, enabled);
+            _current = Mathf.Max(0, _catalog.IndexOf(currentId));
             _selected = _current;
 
             BuildCards();

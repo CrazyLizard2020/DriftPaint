@@ -26502,6 +26502,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a6375db2942e2342bd2f14df6ed799a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Paint.PaintSystem
+  _gridSize: {x: 128, y: 128}
+  _gridCenter: {x: 0, y: 0}
   _match: {fileID: 1163671722}
   _rings: {fileID: 1163671719}
   _deltaInterval: 0.1
@@ -26625,6 +26627,7 @@ MonoBehaviour:
   _ghostMaterial: {fileID: 2100000, guid: 6086e8466057522449ee3cb846e98c75, type: 2}
   _ghostAlpha: 0.35
   _rejoinCarTimeout: 3
+  _unlockRules: {fileID: 11400000, guid: 1a9ee761574f92b499c0813ae064b904, type: 2}
 --- !u!4 &1163671724
 Transform:
   m_ObjectHideFlags: 0
@@ -59020,6 +59023,7 @@ MonoBehaviour:
   - {fileID: 1668570174}
   - {fileID: 999128861}
   - {fileID: 1604145595}
+  _fitToGrid: 1
 --- !u!23 &2011479660
 MeshRenderer:
   m_ObjectHideFlags: 0
