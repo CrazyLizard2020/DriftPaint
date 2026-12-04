@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Map_RoyalDriftRoad
   m_EditorClassIdentifier: DriftPaint.Gameplay::DriftPaint.Match.MapDefinitionSO
   _mapId: royal_drift_road
-  _thumbnail: {fileID: 0}
-  _loadingBackground: {fileID: 0}
+  _thumbnail: {fileID: 21300000, guid: 8d802c4d98b406546a2c6e0f7bea181b, type: 3}
+  _loadingBackground: {fileID: 21300000, guid: 8d802c4d98b406546a2c6e0f7bea181b, type: 3}
   _tagline: 
   _steps: []
   _tips: []
