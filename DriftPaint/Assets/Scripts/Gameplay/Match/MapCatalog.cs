@@ -36,6 +36,7 @@ namespace DriftPaint.Match
         {
             switch (mapId)
             {
+                case DriftRoomsID: return "Match_DriftRooms";
                 case CityBlockID: return "Match_CityBlock";
                 case SumoRealmID: return "Match_SumoRealm";
                 case FaceToFaceID: return "Match_Face2Face";
@@ -49,6 +50,7 @@ namespace DriftPaint.Match
         {
             switch (mapId)
             {
+                case DriftRoomsID: return "Drift Rooms";
                 case CityBlockID: return "City Block";
                 case SumoRealmID: return "Sumo Realm";
                 case FaceToFaceID: return "Face2Face";
