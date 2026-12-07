@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DriftPaint.Cars;
 using Photon.Pun;
 using UnityEngine;
+using Photon.Voice.PUN;
 
 namespace DriftPaint.Transport
 {
@@ -64,6 +65,7 @@ namespace DriftPaint.Transport
                 var sync = instance.AddComponent<CarNetworkSync>();
                 view.Synchronization = ViewSynchronization.UnreliableOnChange;
                 view.ObservedComponents.Add(sync);
+                instance.AddComponent<PhotonVoiceView>();
             }
 
             var hook = instance.AddComponent<NetworkObjectHook>();

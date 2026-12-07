@@ -7,6 +7,8 @@
         "PhotonUnityNetworking",
         "PhotonRealtime",
         "PhotonUnityNetworking.Utilities",
+        "PhotonVoice.PUN",
+        "PhotonVoice",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],

@@ -36,6 +36,7 @@ namespace DriftPaint.Match
         readonly Dictionary<CarController, bool> _inactiveCars = new Dictionary<CarController, bool>();
         readonly List<Collider> _colliders = new List<Collider>();
         INetworkMediator _mediator;
+        IVoiceManager _voiceManager;
         CarController _localCar;
         // Pose del auto propio cuando se cortó la conexión: al volver, el auto reaparece ahí.
         Pose? _poseBeforeDisconnect;
@@ -46,6 +47,8 @@ namespace DriftPaint.Match
             if (_nameplateTemplate != null) _nameplateTemplate.gameObject.SetActive(false);
 
             _mediator = NetworkServices.Mediator;
+            _voiceManager = VoiceServices.Manager;
+
             if (_mediator != null)
             {
                 _poseBeforeDisconnect = _mediator.ReturningCarPose;
@@ -80,6 +83,8 @@ namespace DriftPaint.Match
                 Debug.LogError("MatchSpawner: la red no está inicializada.", this);
                 return;
             }
+
+
 
             // Autos que ya existían antes de que cargara la escena (por ejemplo, al volver a entrar).
             foreach (NetworkObjectInfo info in _mediator.Objects)
